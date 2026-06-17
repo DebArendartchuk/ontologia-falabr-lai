@@ -1,0 +1,58 @@
+# ============================================================
+# skos:altLabel — mapeamento de vocabulários divergentes (QC9)
+# Ontologia FalaBR-LAI
+# ------------------------------------------------------------
+# Para importar no Protégé: abra falabr-lai.owl e use
+# "File > Import" (ou mescle este arquivo), mantendo o mesmo IRI base.
+#
+# Fontes:
+#  (A) Sinônimos autorais registrados no Quadro 11 (coluna skos:altLabel).
+#  (B) Variantes terminológicas observadas nos dados do FalaBR (Camada 2):
+#      as três variantes do conceito "Acesso à informação" (CQ6).
+#  (C) Exemplos de vocabulários de OUTROS sistemas, citados na própria QC9
+#      (Quadro 10) — sustentam o argumento de interoperabilidade.
+#  >>> Itens (B) e (C) são PROPOSTA de modelagem: validar com o orientador.
+# ============================================================
+
+@prefix :     <http://www.semanticweb.org/ufpr/falabr-lai#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# ---------- (A) Sinônimos de classes — Quadro 11 ----------
+:Informacao            skos:altLabel "informações"@pt .
+:Pedido                skos:altLabel "pedidos"@pt , "solicitação"@pt .
+:Recurso               skos:altLabel "recursos"@pt .
+:Resposta              skos:altLabel "respostas"@pt .
+:Transparencia         skos:altLabel "transparência ativa"@pt , "transparência passiva"@pt .
+:Norma                 skos:altLabel "instrumento normativo"@pt .
+:Decisao               skos:altLabel "decisão administrativa"@pt .
+:OrgaoPublico          skos:altLabel "órgão"@pt , "entidade pública"@pt .
+:Agencia               skos:altLabel "agência reguladora"@pt .
+:Ouvidoria             skos:altLabel "ouvidoria-geral"@pt .
+:Documento             skos:altLabel "documentos"@pt .
+:Processo              skos:altLabel "processo administrativo"@pt .
+:CanalDeAcesso         skos:altLabel "canal de atendimento"@pt .
+:PortalEletronico      skos:altLabel "portal"@pt , "sítio eletrônico"@pt .
+:InstanciaRecursal     skos:altLabel "instância recursal"@pt , "instância"@pt .
+:TipoDeRespostaRecursal skos:altLabel "tipo de resposta ao recurso"@pt .
+:CategoriaInstitucional skos:altLabel "tipologia institucional"@pt , "categoria de órgão"@pt .
+:AssuntoPedido         skos:altLabel "assunto"@pt , "tema"@pt .
+
+# ---------- (A) Sinônimos de propriedades — Quadro 11 ----------
+:temCategoriaInstitucional skos:altLabel "pertenceACategoria"@pt .
+:encaminhaPara             skos:altLabel "reencaminhar"@pt .
+
+# ---------- (B) Unificação de variantes observadas no FalaBR (CQ6) ----------
+# Proposta: "Acesso à informação" como termo preferido; as demais variantes
+# do mesmo conceito temático entram como altLabel para agregação unificada.
+:assuntoAcessoAInformacao a :AssuntoPedido ;
+    rdfs:label "Acesso à informação"@pt ;
+    skos:altLabel "Transparência e acesso à informação"@pt ,
+                  "Transparência"@pt .
+
+# ---------- (C) Vocabulários divergentes de OUTROS sistemas (QC9) ----------
+# Exemplos citados na QC9 (Quadro 10): termos que sistemas heterogêneos usam
+# para o mesmo desfecho, mapeados ao vocabulário controlado da ontologia.
+:AcessoConcedido skos:altLabel "acesso integral"@pt , "informação fornecida"@pt , "deferido (acesso)"@pt .
+:AcessoNegado    skos:altLabel "acesso indeferido"@pt , "informação negada"@pt .
+:AcessoParcialmenteConcedido skos:altLabel "acesso parcial"@pt , "parcialmente atendido"@pt .

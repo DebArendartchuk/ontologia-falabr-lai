@@ -1,0 +1,70 @@
+# Consultas SPARQL das 9 questões de competência (Quadro 10) — ontologia FalaBR-LAI
+# Executadas sobre TBox (falabr-lai.ttl) + ABox da Camada 2 (falabr-lai-abox-camada2.ttl)
+
+### CQ1 — Órgãos demandados e volume de pedidos
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?org (COUNT(?p) AS ?n) WHERE { ?p a :Pedido ; :temResponsavel ?o . ?o rdfs:label ?org . }
+GROUP BY ?org ORDER BY DESC(?n)
+
+### CQ2 — Distribuição dos tipos de decisão
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?decisao (COUNT(?p) AS ?n) WHERE { ?p a :Pedido ; :temDecisao ?d . ?d rdfs:label ?decisao . }
+GROUP BY ?decisao ORDER BY DESC(?n)
+
+### CQ3 — Recursos por instância recursal
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?instancia (COUNT(?r) AS ?n) WHERE { ?r a :Recurso ; :temInstancia ?i . ?i rdfs:label ?instancia . }
+GROUP BY ?instancia ORDER BY DESC(?n)
+
+### CQ4 — Tempo médio de resposta (dias) por categoria institucional
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?categoria (COUNT(?p) AS ?n) (AVG(?dur) AS ?media) WHERE {
+ ?p a :Pedido ; :temResponsavel ?o ; :duracaoEmDias ?dur . ?o :temCategoriaInstitucional ?c . ?c rdfs:label ?categoria . }
+GROUP BY ?categoria ORDER BY ?media
+
+### CQ5 — Pedidos que extrapolaram o prazo legal, por categoria
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?categoria (COUNT(?p) AS ?n) WHERE {
+ ?p a :Pedido ; :extrapolouPrazo true ; :temResponsavel ?o . ?o :temCategoriaInstitucional ?c . ?c rdfs:label ?categoria . }
+GROUP BY ?categoria ORDER BY DESC(?n)
+
+### CQ6 — Assuntos com maior número de pedidos negados
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?assunto (COUNT(?p) AS ?n) WHERE {
+ ?p a :Pedido ; :temDecisao :AcessoNegado ; :temAssunto ?a . ?a rdfs:label ?assunto . }
+GROUP BY ?assunto ORDER BY DESC(?n)
+
+### CQ7 — Relação entre decisão do pedido e tipo de resposta ao recurso
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?decisao ?tipoResposta (COUNT(?r) AS ?n) WHERE {
+ ?r a :Recurso ; :refereSeA ?p ; :temTipoResposta ?t . ?p :temDecisao ?d . ?d rdfs:label ?decisao . ?t rdfs:label ?tipoResposta . }
+GROUP BY ?decisao ?tipoResposta ORDER BY DESC(?n)
+
+### CQ8 — Núcleo mínimo interoperável (object properties: domínio → imagem)
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?prop ?dominio ?imagem WHERE {
+ VALUES ?prop { :temResponsavel :temDecisao :temAssunto :temInstancia :temTipoResposta :temCategoriaInstitucional :refereSeA :geraResposta }
+ OPTIONAL { ?prop rdfs:domain ?dominio } OPTIONAL { ?prop rdfs:range ?imagem } } ORDER BY ?prop
+
+### CQ9 — Mapeamento de vocabulários divergentes (skos:altLabel)
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?conceito ?altLabel WHERE { ?x skos:altLabel ?altLabel ; rdfs:label ?conceito . } ORDER BY ?conceito
+

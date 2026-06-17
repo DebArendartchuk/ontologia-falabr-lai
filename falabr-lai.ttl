@@ -1,0 +1,276 @@
+@prefix :     <http://www.semanticweb.org/ufpr/falabr-lai#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:   <http://purl.org/dc/elements/1.1/> .
+@base <http://www.semanticweb.org/ufpr/falabr-lai> .
+
+<http://www.semanticweb.org/ufpr/falabr-lai> a owl:Ontology ;
+    dc:title "Ontologia FalaBR-LAI"@pt ;
+    dc:creator "Debora Arendartchuk"@pt ;
+    rdfs:comment "Ontologia de domínio para a integração de dados de pedidos de acesso à informação pública (transparência passiva), com base na Lei nº 12.527/2011 e no portal FalaBR. Esquema (TBox) gerado na Etapa 5 (Formalização) da metodologia OntoForInfoScience, a partir dos Quadros 11, 12 e 13 (Conceitualização). Os indivíduos representam os vocabulários controlados; a população com registros do FalaBR (ABox) é posterior."@pt ;
+    owl:versionInfo "0.1 — esquema inicial (Etapa 5), 2026" .
+
+#################################################################
+#    Classes (26)
+#################################################################
+
+:Informacao a owl:Class ; rdfs:label "Informação"@pt ;
+    rdfs:comment "Dados, processados ou não, que podem ser utilizados para produção e transmissão de conhecimento, contidos em qualquer meio, suporte ou formato; conceito-raiz do domínio LAI."@pt .
+
+:Dados a owl:Class ; rdfs:label "Dados"@pt ; rdfs:subClassOf :Informacao ;
+    rdfs:comment "Elementos brutos de informação suscetíveis de processamento ou interpretação; objeto frequente dos pedidos formulados via FalaBR."@pt .
+
+:Pedido a owl:Class ; rdfs:label "Pedido"@pt ;
+    rdfs:comment "Solicitação formal de informação pública apresentada por qualquer interessado a órgão ou entidade pública mediante o sistema FalaBR."@pt .
+
+:Recurso a owl:Class ; rdfs:label "Recurso"@pt ;
+    rdfs:comment "Manifestação formal pela qual o solicitante contesta a decisão sobre o pedido de informação, dirigida à instância superior do órgão ou ao sistema recursal previsto na LAI."@pt .
+
+:Resposta a owl:Class ; rdfs:label "Resposta"@pt ;
+    rdfs:comment "Manifestação formal do órgão sobre o pedido de acesso à informação, contendo a decisão tomada e seus fundamentos."@pt .
+
+:Cidadao a owl:Class ; rdfs:label "Cidadão"@pt ;
+    rdfs:comment "Pessoa física ou jurídica que apresenta pedido de acesso à informação, no exercício do direito constitucional ao acesso a informações de interesse público."@pt .
+
+:Transparencia a owl:Class ; rdfs:label "Transparência"@pt ;
+    rdfs:comment "Princípio matriz da administração pública democrática que orienta a publicidade e o acesso amplo às informações de interesse público; conceito fundante da LAI."@pt .
+
+:Prazo a owl:Class ; rdfs:label "Prazo"@pt ;
+    rdfs:comment "Período temporal estabelecido em norma para a prática de atos no fluxo LAI; prazo legal de até 20 dias, prorrogável por mais 10."@pt .
+
+:Norma a owl:Class ; rdfs:label "Norma"@pt ;
+    rdfs:comment "Instrumento normativo (lei, decreto, resolução, portaria) que disciplina o acesso à informação pública e a tramitação dos pedidos LAI."@pt .
+
+:Lei a owl:Class ; rdfs:label "Lei"@pt ; rdfs:subClassOf :Norma ;
+    rdfs:comment "Ato normativo emanado do Poder Legislativo. Exemplo paradigmático: a Lei nº 12.527/2011."@pt .
+
+:Decreto a owl:Class ; rdfs:label "Decreto"@pt ; rdfs:subClassOf :Norma ;
+    rdfs:comment "Ato normativo do Poder Executivo destinado a regulamentar dispositivos legais."@pt .
+
+:Decisao a owl:Class ; rdfs:label "Decisão"@pt ;
+    rdfs:comment "Manifestação conclusiva do órgão sobre o pedido, classificada conforme valores tipificados pela CGU (Acesso Concedido, Parcialmente Concedido, Negado, Informação Inexistente, entre outros)."@pt .
+
+:OrgaoPublico a owl:Class ; rdfs:label "ÓrgãoPúblico"@pt ;
+    rdfs:comment "Pessoa jurídica de direito público integrante da administração federal direta ou indireta, destinatária dos pedidos LAI."@pt .
+
+:Agencia a owl:Class ; rdfs:label "Agência"@pt ; rdfs:subClassOf :OrgaoPublico ;
+    rdfs:comment "Entidade da administração indireta com função reguladora setorial. Inclui Agências Reguladoras e Executivas."@pt .
+
+:Secretaria a owl:Class ; rdfs:label "Secretaria"@pt ; rdfs:subClassOf :OrgaoPublico ;
+    rdfs:comment "Unidade administrativa de coordenação setorial vinculada à administração direta."@pt .
+
+:Ouvidoria a owl:Class ; rdfs:label "Ouvidoria"@pt ;
+    rdfs:comment "Unidade institucional responsável pela mediação entre o cidadão e o órgão público; canal complementar previsto na estrutura LAI."@pt .
+
+:Documento a owl:Class ; rdfs:label "Documento"@pt ;
+    rdfs:comment "Suporte físico ou digital que registra informação; objeto potencial do pedido de acesso e produto da resposta institucional."@pt .
+
+:Contrato a owl:Class ; rdfs:label "Contrato"@pt ; rdfs:subClassOf :Documento ;
+    rdfs:comment "Instrumento que formaliza obrigações recíprocas entre o ente público e terceiros."@pt .
+
+:Anexo a owl:Class ; rdfs:label "Anexo"@pt ;
+    rdfs:comment "Documento ou arquivo associado a um Pedido, Recurso ou Resposta como complemento informacional."@pt .
+
+:Processo a owl:Class ; rdfs:label "Processo"@pt ;
+    rdfs:comment "Sequência ordenada de etapas que compõem a tramitação de um pedido LAI, do registro até a decisão final ou ao esgotamento das instâncias recursais."@pt .
+
+:CanalDeAcesso a owl:Class ; rdfs:label "CanalDeAcesso"@pt ;
+    rdfs:comment "Meio formal para apresentação do pedido de informação, podendo ser presencial, eletrônico ou misto. Compreende o SIC, o FalaBR e outros canais reconhecidos."@pt .
+
+:PortalEletronico a owl:Class ; rdfs:label "PortalEletrônico"@pt ; rdfs:subClassOf :CanalDeAcesso ;
+    rdfs:comment "Canal digital institucional para divulgação ativa de informações e tramitação eletrônica de pedidos LAI."@pt .
+
+:AssuntoPedido a owl:Class ; rdfs:label "AssuntoPedido"@pt ;
+    rdfs:comment "Categoria temática atribuída ao pedido conforme a taxonomia de assuntos adotada pela CGU; admite subdivisão em subassunto."@pt .
+
+:InstanciaRecursal a owl:Class ; rdfs:label "InstânciaRecursal"@pt ;
+    rdfs:comment "Nível hierárquico de julgamento ao qual um recurso é submetido no fluxo recursal da LAI (Primeira, Segunda, CGU, Pedido de Revisão, CMRI)."@pt .
+
+:TipoDeRespostaRecursal a owl:Class ; rdfs:label "TipoDeRespostaRecursal"@pt ;
+    rdfs:comment "Categoria do resultado do julgamento de um recurso, distinta da Decisão sobre o pedido original (Deferido, Indeferido, Parcialmente deferido, Não conhecimento, Perda de objeto, Perda de objeto parcial)."@pt .
+
+:CategoriaInstitucional a owl:Class ; rdfs:label "CategoriaInstitucional"@pt ;
+    rdfs:comment "Tipologia que classifica o ÓrgãoPúblico segundo sua natureza administrativa (nove categorias da Camada 2)."@pt .
+
+#################################################################
+#    Object Properties (20 + 2 inversas)
+#################################################################
+
+:apresenta a owl:ObjectProperty ; rdfs:label "apresenta"@pt ;
+    rdfs:domain :Cidadao ; rdfs:range :Pedido ; owl:inverseOf :pedidoApresentadoPor ;
+    rdfs:comment "O cidadão apresenta um pedido de acesso à informação."@pt .
+:pedidoApresentadoPor a owl:ObjectProperty ; rdfs:label "pedidoApresentadoPor"@pt ;
+    rdfs:domain :Pedido ; rdfs:range :Cidadao .
+
+:interpoe a owl:ObjectProperty ; rdfs:label "interpõe"@pt ;
+    rdfs:domain :Cidadao ; rdfs:range :Recurso ;
+    rdfs:comment "O cidadão interpõe recurso contra uma decisão."@pt .
+
+:temResponsavel a owl:ObjectProperty ; rdfs:label "temResponsável"@pt ;
+    rdfs:domain :Pedido ; rdfs:range :OrgaoPublico ;
+    rdfs:comment "Indica o órgão destinatário e responsável pela resposta."@pt .
+
+:temAssunto a owl:ObjectProperty ; rdfs:label "temAssunto"@pt ;
+    rdfs:domain :Pedido ; rdfs:range :AssuntoPedido ;
+    rdfs:comment "Categoriza tematicamente o pedido conforme taxonomia da CGU."@pt .
+
+:temDecisao a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "temDecisão"@pt ;
+    rdfs:domain :Pedido ; rdfs:range :Decisao ;
+    rdfs:comment "Vincula o pedido à decisão proferida pelo órgão."@pt .
+
+:geraResposta a owl:ObjectProperty ; rdfs:label "geraResposta"@pt ;
+    rdfs:domain :Pedido ; rdfs:range :Resposta ; owl:inverseOf :respostaDe ;
+    rdfs:comment "O pedido dá origem a uma resposta institucional."@pt .
+:respostaDe a owl:ObjectProperty ; rdfs:label "respostaDe"@pt ;
+    rdfs:domain :Resposta ; rdfs:range :Pedido .
+
+:temPrazo a owl:ObjectProperty ; rdfs:label "temPrazo"@pt ;
+    rdfs:domain :Pedido ; rdfs:range :Prazo ;
+    rdfs:comment "Associa o pedido ao prazo legal de atendimento."@pt .
+
+:viaCanal a owl:ObjectProperty ; rdfs:label "viaCanal"@pt ;
+    rdfs:domain :Pedido ; rdfs:range :CanalDeAcesso ;
+    rdfs:comment "Indica o canal pelo qual o pedido foi apresentado."@pt .
+
+:encaminhaPara a owl:ObjectProperty ; rdfs:label "encaminhaPara"@pt ;
+    rdfs:domain :Pedido ; rdfs:range :OrgaoPublico ;
+    rdfs:comment "Reencaminhamento do pedido a outro órgão competente."@pt .
+
+:integra a owl:ObjectProperty ; rdfs:label "integra"@pt ;
+    rdfs:domain [ owl:unionOf ( :Pedido :Recurso :Resposta ) ] ; rdfs:range :Processo ;
+    rdfs:comment "As peças integram o processo de tramitação LAI (relação parte-de)."@pt .
+
+:refereSeA a owl:ObjectProperty ; rdfs:label "refereSeA"@pt ;
+    rdfs:domain :Recurso ; rdfs:range :Pedido ;
+    rdfs:comment "O recurso refere-se ao pedido original contestado."@pt .
+
+:temInstancia a owl:ObjectProperty ; rdfs:label "temInstância"@pt ;
+    rdfs:domain :Recurso ; rdfs:range :InstanciaRecursal ;
+    rdfs:comment "Indica o nível recursal em que o recurso é julgado."@pt .
+
+:temTipoResposta a owl:ObjectProperty ; rdfs:label "temTipoResposta"@pt ;
+    rdfs:domain :Recurso ; rdfs:range :TipoDeRespostaRecursal ;
+    rdfs:comment "Indica o resultado do julgamento do recurso."@pt .
+
+:temRecursoPrecedente a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "temRecursoPrecedente"@pt ;
+    rdfs:domain :Recurso ; rdfs:range :Recurso ;
+    rdfs:comment "Liga um recurso à instância recursal imediatamente anterior."@pt .
+
+:fundamentaSeEm a owl:ObjectProperty ; rdfs:label "fundamentaSeEm"@pt ;
+    rdfs:domain :Decisao ; rdfs:range :Norma ;
+    rdfs:comment "A decisão fundamenta-se em dispositivo normativo."@pt .
+
+:temCategoriaInstitucional a owl:ObjectProperty ; rdfs:label "temCategoriaInstitucional"@pt ;
+    rdfs:domain :OrgaoPublico ; rdfs:range :CategoriaInstitucional ;
+    rdfs:comment "Classifica o órgão na tipologia institucional da pesquisa."@pt .
+
+:possuiUnidade a owl:ObjectProperty ; rdfs:label "possuiUnidade"@pt ;
+    rdfs:domain :OrgaoPublico ; rdfs:range :Ouvidoria ;
+    rdfs:comment "O órgão possui unidade de ouvidoria/SIC para mediação."@pt .
+
+:contem a owl:ObjectProperty ; rdfs:label "contém"@pt ;
+    rdfs:domain :Resposta ; rdfs:range :Documento ;
+    rdfs:comment "A resposta contém ou referencia documentos."@pt .
+
+:temAnexo a owl:ObjectProperty ; rdfs:label "temAnexo"@pt ;
+    rdfs:domain [ owl:unionOf ( :Pedido :Recurso :Resposta ) ] ; rdfs:range :Anexo ;
+    rdfs:comment "Associa um anexo documental à peça do processo."@pt .
+
+:registra a owl:ObjectProperty ; rdfs:label "registra"@pt ;
+    rdfs:domain :Documento ; rdfs:range :Informacao ;
+    rdfs:comment "O documento registra informação pública."@pt .
+
+#################################################################
+#    Data Properties
+#################################################################
+
+:dataRegistro a owl:DatatypeProperty ; rdfs:label "dataRegistro"@pt ;
+    rdfs:domain [ owl:unionOf ( :Pedido :Recurso ) ] ; rdfs:range xsd:dateTime .
+:dataResposta a owl:DatatypeProperty ; rdfs:label "dataResposta"@pt ;
+    rdfs:domain [ owl:unionOf ( :Pedido :Recurso ) ] ; rdfs:range xsd:dateTime .
+:prazoAtendimento a owl:DatatypeProperty ; rdfs:label "prazoAtendimento"@pt ;
+    rdfs:domain [ owl:unionOf ( :Pedido :Recurso ) ] ; rdfs:range xsd:dateTime .
+:origemSolicitacao a owl:DatatypeProperty ; rdfs:label "origemSolicitacao"@pt ;
+    rdfs:domain [ owl:unionOf ( :Pedido :Recurso ) ] ; rdfs:range xsd:string .
+
+:numeroProtocolo a owl:DatatypeProperty ; rdfs:domain :Pedido ; rdfs:range xsd:string .
+:resumoSolicitacao a owl:DatatypeProperty ; rdfs:domain :Pedido ; rdfs:range xsd:string .
+:detalhamentoSolicitacao a owl:DatatypeProperty ; rdfs:domain :Pedido ; rdfs:range xsd:string .
+:formaResposta a owl:DatatypeProperty ; rdfs:domain :Pedido ; rdfs:range xsd:string .
+:foiProrrogado a owl:DatatypeProperty ; rdfs:domain :Pedido ; rdfs:range xsd:boolean .
+:foiReencaminhado a owl:DatatypeProperty ; rdfs:domain :Pedido ; rdfs:range xsd:boolean .
+:duracaoEmDias a owl:DatatypeProperty ; rdfs:label "duraçãoEmDias"@pt ; rdfs:domain :Pedido ; rdfs:range xsd:integer ;
+    rdfs:comment "Atributo derivado: DataResposta − DataRegistro (dias)."@pt .
+:extrapolouPrazo a owl:DatatypeProperty ; rdfs:domain :Pedido ; rdfs:range xsd:boolean ;
+    rdfs:comment "Atributo derivado: indica extrapolação do prazo legal do art. 11 da LAI."@pt .
+
+:idRecurso a owl:DatatypeProperty ; rdfs:domain :Recurso ; rdfs:range xsd:string .
+:descRecurso a owl:DatatypeProperty ; rdfs:domain :Recurso ; rdfs:range xsd:string .
+:respostaRecurso a owl:DatatypeProperty ; rdfs:domain :Recurso ; rdfs:range xsd:string .
+
+:textoResposta a owl:DatatypeProperty ; rdfs:domain :Resposta ; rdfs:range xsd:string .
+:especificacaoDecisao a owl:DatatypeProperty ; rdfs:domain :Resposta ; rdfs:range xsd:string .
+
+:valorDecisao a owl:DatatypeProperty ; rdfs:domain :Decisao ; rdfs:range xsd:string .
+:nomeOrgao a owl:DatatypeProperty ; rdfs:domain :OrgaoPublico ; rdfs:range xsd:string .
+:esfera a owl:DatatypeProperty ; rdfs:domain :OrgaoPublico ; rdfs:range xsd:string .
+:idSolicitante a owl:DatatypeProperty ; rdfs:domain :Cidadao ; rdfs:range xsd:string ;
+    rdfs:comment "Identificador pseudonimizado do solicitante; sem dados pessoais (art. 31 da LAI)."@pt .
+:assunto a owl:DatatypeProperty ; rdfs:domain :AssuntoPedido ; rdfs:range xsd:string .
+:subAssunto a owl:DatatypeProperty ; rdfs:domain :AssuntoPedido ; rdfs:range xsd:string .
+:valorInstancia a owl:DatatypeProperty ; rdfs:domain :InstanciaRecursal ; rdfs:range xsd:string .
+:valorTipoResposta a owl:DatatypeProperty ; rdfs:domain :TipoDeRespostaRecursal ; rdfs:range xsd:string .
+:rotuloCategoria a owl:DatatypeProperty ; rdfs:domain :CategoriaInstitucional ; rdfs:range xsd:string .
+:duracaoLegal a owl:DatatypeProperty ; rdfs:domain :Prazo ; rdfs:range xsd:integer .
+:numeroNorma a owl:DatatypeProperty ; rdfs:domain :Norma ; rdfs:range xsd:string .
+:anoNorma a owl:DatatypeProperty ; rdfs:domain :Norma ; rdfs:range xsd:integer .
+:esferaNorma a owl:DatatypeProperty ; rdfs:domain :Norma ; rdfs:range xsd:string .
+
+#################################################################
+#    Indivíduos — vocabulários controlados
+#################################################################
+
+# InstânciaRecursal
+:PrimeiraInstancia a :InstanciaRecursal ; rdfs:label "Primeira Instância"@pt .
+:SegundaInstancia  a :InstanciaRecursal ; rdfs:label "Segunda Instância"@pt .
+:InstanciaCGU      a :InstanciaRecursal ; rdfs:label "CGU"@pt .
+:PedidoDeRevisao   a :InstanciaRecursal ; rdfs:label "Pedido de Revisão"@pt .
+:CMRI              a :InstanciaRecursal ; rdfs:label "CMRI"@pt ;
+    rdfs:comment "Comissão Mista de Reavaliação de Informações — instância recursal final colegiada (LAI, art. 35)."@pt .
+
+# TipoDeRespostaRecursal
+:Deferido              a :TipoDeRespostaRecursal ; rdfs:label "Deferido"@pt .
+:Indeferido            a :TipoDeRespostaRecursal ; rdfs:label "Indeferido"@pt .
+:ParcialmenteDeferido  a :TipoDeRespostaRecursal ; rdfs:label "Parcialmente deferido"@pt .
+:NaoConhecimento       a :TipoDeRespostaRecursal ; rdfs:label "Não conhecimento"@pt .
+:PerdaDeObjeto         a :TipoDeRespostaRecursal ; rdfs:label "Perda de objeto"@pt .
+:PerdaDeObjetoParcial  a :TipoDeRespostaRecursal ; rdfs:label "Perda de objeto parcial"@pt .
+
+# CategoriaInstitucional (9)
+:MinisterioFinalistico         a :CategoriaInstitucional ; rdfs:label "ministério finalístico"@pt .
+:UniversidadeFederal           a :CategoriaInstitucional ; rdfs:label "universidade federal"@pt .
+:HospitalFederal               a :CategoriaInstitucional ; rdfs:label "hospital federal"@pt .
+:AutarquiaOuAgencia            a :CategoriaInstitucional ; rdfs:label "autarquia ou agência reguladora"@pt .
+:FundacaoPublica               a :CategoriaInstitucional ; rdfs:label "fundação pública"@pt .
+:EmpresaPublica                a :CategoriaInstitucional ; rdfs:label "empresa pública"@pt .
+:OrgaoDeControle               a :CategoriaInstitucional ; rdfs:label "órgão de controle"@pt .
+:OrgaoMilitarSeguranca         a :CategoriaInstitucional ; rdfs:label "órgão militar e de segurança pública"@pt .
+:OrgaoAssessoramentoPresidencia a :CategoriaInstitucional ; rdfs:label "órgão de assessoramento da Presidência"@pt .
+
+# Decisão (vocabulário controlado de decisões do pedido)
+:AcessoConcedido              a :Decisao ; rdfs:label "Acesso Concedido"@pt .
+:AcessoParcialmenteConcedido  a :Decisao ; rdfs:label "Acesso Parcialmente Concedido"@pt .
+:AcessoNegado                 a :Decisao ; rdfs:label "Acesso Negado"@pt .
+:InformacaoInexistente        a :Decisao ; rdfs:label "Informação Inexistente"@pt .
+:NaoSeTrataDeSolicitacao      a :Decisao ; rdfs:label "Não se trata de solicitação de informação"@pt .
+:OrgaoSemCompetencia          a :Decisao ; rdfs:label "Órgão não tem competência para responder sobre o assunto"@pt .
+:PerguntaDuplicada            a :Decisao ; rdfs:label "Pergunta Duplicada/Repetida"@pt .
+
+# Instâncias normativas e de sistema
+:Lei12527 a :Lei ; rdfs:label "Lei nº 12.527/2011"@pt ; :numeroNorma "12.527" ; :anoNorma 2011 .
+:Decreto7724 a :Decreto ; rdfs:label "Decreto nº 7.724/2012"@pt ; :numeroNorma "7.724" ; :anoNorma 2012 .
+:FalaBR a :PortalEletronico ; rdfs:label "FalaBR"@pt ;
+    rdfs:comment "Plataforma eletrônica oficial centralizada para protocolo, tramitação e resposta de pedidos LAI no Executivo Federal, mantida pela CGU."@pt .
+:SIC a :CanalDeAcesso ; rdfs:label "Serviço de Informação ao Cidadão (SIC)"@pt .
