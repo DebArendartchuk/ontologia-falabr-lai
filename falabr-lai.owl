@@ -14,69 +14,99 @@
     <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
     <rdfs:comment xml:lang="pt">Vincula o pedido à decisão proferida pelo órgão.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoAssessoramentoPresidencia">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:label xml:lang="pt">órgão de assessoramento da Presidência</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Pedido">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Pedido</rdfs:label>
-    <rdfs:comment xml:lang="pt">Solicitação formal de informação pública apresentada por qualquer interessado a órgão ou entidade pública mediante o sistema FalaBR.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AssuntoPedido">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">AssuntoPedido</rdfs:label>
-    <rdfs:comment xml:lang="pt">Categoria temática atribuída ao pedido conforme a taxonomia de assuntos adotada pela CGU; admite subdivisão em subassunto.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#dataResposta">
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#formaResposta">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:label xml:lang="pt">dataResposta</rdfs:label>
-    <rdfs:domain rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b12"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#encaminhaPara">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">encaminhaPara</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:comment xml:lang="pt">Reencaminhamento do pedido a outro órgão competente.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#EntidadeAutarquica">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">EntidadeAutárquica</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:comment xml:lang="pt">Pessoa jurídica de direito público da administração indireta, criada por lei para o exercício descentralizado de atividade típica da administração. Compreende autarquias comuns, agências reguladoras e agências executivas.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AcessoConcedido">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:label xml:lang="pt">Acesso Concedido</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb15">
+    <owl:unionOf rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb16"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temAnexo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">temAnexo</rdfs:label>
+    <rdfs:domain rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb5"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Anexo"/>
+    <rdfs:comment xml:lang="pt">Associa um anexo documental à peça do processo.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#valorDecisao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoAdministracaoDireta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">ÓrgãoDaAdministraçãoDireta</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:comment xml:lang="pt">Órgão integrante da estrutura da administração direta federal, desprovido de personalidade jurídica própria (ministérios, secretarias, órgãos de assessoramento e de controle da Presidência).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#rotuloCategoria">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#dataRegistro">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt">dataRegistro</rdfs:label>
+    <rdfs:domain rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb9"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#HospitalFederal">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:label xml:lang="pt">hospital federal</rdfs:label>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#descRecurso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#apresenta">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">apresenta</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Cidadao"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <owl:inverseOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#pedidoApresentadoPor"/>
-    <rdfs:comment xml:lang="pt">O cidadão apresenta um pedido de acesso à informação.</rdfs:comment>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#especificacaoDecisao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temResponsavel">
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#origemSolicitacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt">origemSolicitacao</rdfs:label>
+    <rdfs:domain rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb18"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#numeroNorma">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#pedidoApresentadoPor">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">temResponsável</rdfs:label>
+    <rdfs:label xml:lang="pt">pedidoApresentadoPor</rdfs:label>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico"/>
-    <rdfs:comment xml:lang="pt">Indica o órgão destinatário e responsável pela resposta.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Solicitante"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temCategoriaInstitucional">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">temCategoriaInstitucional</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:comment xml:lang="pt">Classifica o órgão na tipologia institucional da pesquisa.</rdfs:comment>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#esfera">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Dados">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Dados</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Informacao"/>
-    <rdfs:comment xml:lang="pt">Elementos brutos de informação suscetíveis de processamento ou interpretação; objeto frequente dos pedidos formulados via FalaBR.</rdfs:comment>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb8">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#FalaBR">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#PortalEletronico"/>
-    <rdfs:label xml:lang="pt">FalaBR</rdfs:label>
-    <rdfs:comment xml:lang="pt">Plataforma eletrônica oficial centralizada para protocolo, tramitação e resposta de pedidos LAI no Executivo Federal, mantida pela CGU.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#viaCanal">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">viaCanal</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CanalDeAcesso"/>
-    <rdfs:comment xml:lang="pt">Indica o canal pelo qual o pedido foi apresentado.</rdfs:comment>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Deferido">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
+    <rdfs:label xml:lang="pt">Deferido</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#respostaDe">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -84,53 +114,27 @@
     <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
     <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#idSolicitante">
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#foiReencaminhado">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Cidadao"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-    <rdfs:comment xml:lang="pt">Identificador pseudonimizado do solicitante; sem dados pessoais (art. 31 da LAI).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">TipoDeRespostaRecursal</rdfs:label>
-    <rdfs:comment xml:lang="pt">Categoria do resultado do julgamento de um recurso, distinta da Decisão sobre o pedido original (Deferido, Indeferido, Parcialmente deferido, Não conhecimento, Perda de objeto, Perda de objeto parcial).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#fundamentaSeEm">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">fundamentaSeEm</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
-    <rdfs:comment xml:lang="pt">A decisão fundamenta-se em dispositivo normativo.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temAssunto">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">temAssunto</rdfs:label>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#AssuntoPedido"/>
-    <rdfs:comment xml:lang="pt">Categoriza tematicamente o pedido conforme taxonomia da CGU.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temRecursoPrecedente">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
-    <rdfs:label xml:lang="pt">temRecursoPrecedente</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdfs:comment xml:lang="pt">Liga um recurso à instância recursal imediatamente anterior.</rdfs:comment>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Processo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Processo</rdfs:label>
+    <rdfs:comment xml:lang="pt">Sequência ordenada de etapas que compõem a tramitação de um pedido LAI, do registro até a decisão final ou ao esgotamento das instâncias recursais.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#MinisterioFinalistico">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:label xml:lang="pt">ministério finalístico</rdfs:label>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#prazoAtendimento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt">prazoAtendimento</rdfs:label>
+    <rdfs:domain rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb15"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PerdaDeObjetoParcial">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
-    <rdfs:label xml:lang="pt">Perda de objeto parcial</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoDeControle">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:label xml:lang="pt">órgão de controle</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b5">
-    <owl:unionOf rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b6"/>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#extrapolouPrazo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:comment xml:lang="pt">Atributo derivado: indica extrapolação do prazo legal do art. 11 da LAI.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temInstancia">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -139,36 +143,79 @@
     <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
     <rdfs:comment xml:lang="pt">Indica o nível recursal em que o recurso é julgado.</rdfs:comment>
   </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Dados">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Dados</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Informacao"/>
+    <rdfs:comment xml:lang="pt">Elementos brutos de informação suscetíveis de processamento ou interpretação; objeto frequente dos pedidos formulados via FalaBR.</rdfs:comment>
+  </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PortalEletronico">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label xml:lang="pt">PortalEletrônico</rdfs:label>
     <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CanalDeAcesso"/>
     <rdfs:comment xml:lang="pt">Canal digital institucional para divulgação ativa de informações e tramitação eletrônica de pedidos LAI.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#ParcialmenteDeferido">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
-    <rdfs:label xml:lang="pt">Parcialmente deferido</rdfs:label>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#possuiUnidade">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">possuiUnidade</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Ouvidoria"/>
+    <rdfs:comment xml:lang="pt">O órgão possui unidade de ouvidoria/SIC para mediação.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#formaResposta">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Lei12527">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Lei"/>
+    <rdfs:label xml:lang="pt">Lei nº 12.527/2011</rdfs:label>
+    <numeroNorma>12.527</numeroNorma>
+    <anoNorma rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2011</anoNorma>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Agencia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Agência</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#EntidadeAutarquica"/>
+    <rdfs:comment xml:lang="pt">Entidade autárquica em regime especial com função reguladora ou executiva setorial. Inclui Agências Reguladoras e Executivas.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temResponsavel">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">temResponsável</rdfs:label>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:comment xml:lang="pt">Indica o órgão destinatário e responsável pela resposta.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temTipoResposta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">temTipoResposta</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
+    <rdfs:comment xml:lang="pt">Indica o resultado do julgamento do recurso.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Norma">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Norma</rdfs:label>
+    <rdfs:comment xml:lang="pt">Instrumento normativo (lei, decreto, resolução, portaria) que disciplina o acesso à informação pública e a tramitação dos pedidos LAI.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb20">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaCGU">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
+    <rdfs:label xml:lang="pt">CGU</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#refereSeA">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">refereSeA</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:comment xml:lang="pt">O recurso refere-se ao pedido original contestado.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb10">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdf:rest rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb11"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label xml:lang="pt">CategoriaInstitucional</rdfs:label>
-    <rdfs:comment xml:lang="pt">Tipologia que classifica o ÓrgãoPúblico segundo sua natureza administrativa (nove categorias da Camada 2).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Lei">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Lei</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
-    <rdfs:comment xml:lang="pt">Ato normativo emanado do Poder Legislativo. Exemplo paradigmático: a Lei nº 12.527/2011.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Recurso">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Recurso</rdfs:label>
-    <rdfs:comment xml:lang="pt">Manifestação formal pela qual o solicitante contesta a decisão sobre o pedido de informação, dirigida à instância superior do órgão ou ao sistema recursal previsto na LAI.</rdfs:comment>
+    <rdfs:comment xml:lang="pt">Tipologia empírica, de uso analítico, que classifica os órgãos e entidades segundo as nove categorias empregadas na análise da Camada 2. Registra-se que essa tipologia combina dimensões heterogêneas — natureza jurídica (autarquia, empresa pública, fundação), finalidade (universidade, hospital), função (órgão de controle) e posição institucional (assessoramento da Presidência) —, razão pela qual é mantida como vocabulário controlado de uso descritivo, e não como taxonomia de classes. A classificação por natureza jurídica, dimensão única e excludente, é dada pelas subclasses de ÓrgãoOuEntidadeSujeitaÀLAI.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#geraResposta">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -178,375 +225,34 @@
     <owl:inverseOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#respostaDe"/>
     <rdfs:comment xml:lang="pt">O pedido dá origem a uma resposta institucional.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b18">
-    <owl:unionOf rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b19"/>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#viaCanal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">viaCanal</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CanalDeAcesso"/>
+    <rdfs:comment xml:lang="pt">Indica o canal pelo qual o pedido foi apresentado.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#descRecurso">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#integra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">integra</rdfs:label>
+    <rdfs:domain rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb1"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Processo"/>
+    <rdfs:comment xml:lang="pt">As peças integram o processo de tramitação LAI (relação parte-de).</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b17">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#duracaoLegal">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Prazo"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Processo">
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Transparencia">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Processo</rdfs:label>
-    <rdfs:comment xml:lang="pt">Sequência ordenada de etapas que compõem a tramitação de um pedido LAI, do registro até a decisão final ou ao esgotamento das instâncias recursais.</rdfs:comment>
+    <rdfs:label xml:lang="pt">Transparência</rdfs:label>
+    <rdfs:comment xml:lang="pt">Princípio matriz da administração pública democrática que orienta a publicidade e o acesso amplo às informações de interesse público; conceito fundante da LAI. Compreende duas modalidades distintas — transparência ativa e transparência passiva —, formalizadas como subclasses e não como rótulos alternativos, por não designarem o mesmo conceito.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#nomeOrgao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Prazo">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label xml:lang="pt">Prazo</rdfs:label>
     <rdfs:comment xml:lang="pt">Período temporal estabelecido em norma para a prática de atos no fluxo LAI; prazo legal de até 20 dias, prorrogável por mais 10.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#resumoSolicitacao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temAnexo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">temAnexo</rdfs:label>
-    <rdfs:domain rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b5"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Anexo"/>
-    <rdfs:comment xml:lang="pt">Associa um anexo documental à peça do processo.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Resposta">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Resposta</rdfs:label>
-    <rdfs:comment xml:lang="pt">Manifestação formal do órgão sobre o pedido de acesso à informação, contendo a decisão tomada e seus fundamentos.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">ÓrgãoPúblico</rdfs:label>
-    <rdfs:comment xml:lang="pt">Pessoa jurídica de direito público integrante da administração federal direta ou indireta, destinatária dos pedidos LAI.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#assunto">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#AssuntoPedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Contrato">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Contrato</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Documento"/>
-    <rdfs:comment xml:lang="pt">Instrumento que formaliza obrigações recíprocas entre o ente público e terceiros.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#foiReencaminhado">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b20">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Decreto7724">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decreto"/>
-    <rdfs:label xml:lang="pt">Decreto nº 7.724/2012</rdfs:label>
-    <numeroNorma>7.724</numeroNorma>
-    <anoNorma rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</anoNorma>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Deferido">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
-    <rdfs:label xml:lang="pt">Deferido</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Lei12527">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Lei"/>
-    <rdfs:label xml:lang="pt">Lei nº 12.527/2011</rdfs:label>
-    <numeroNorma>12.527</numeroNorma>
-    <anoNorma rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2011</anoNorma>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PerguntaDuplicada">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:label xml:lang="pt">Pergunta Duplicada/Repetida</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#possuiUnidade">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">possuiUnidade</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Ouvidoria"/>
-    <rdfs:comment xml:lang="pt">O órgão possui unidade de ouvidoria/SIC para mediação.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#detalhamentoSolicitacao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#valorInstancia">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Decreto">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Decreto</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
-    <rdfs:comment xml:lang="pt">Ato normativo do Poder Executivo destinado a regulamentar dispositivos legais.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#respostaRecurso">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AcessoConcedido">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:label xml:lang="pt">Acesso Concedido</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#NaoConhecimento">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
-    <rdfs:label xml:lang="pt">Não conhecimento</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#prazoAtendimento">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:label xml:lang="pt">prazoAtendimento</rdfs:label>
-    <rdfs:domain rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b15"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">InstânciaRecursal</rdfs:label>
-    <rdfs:comment xml:lang="pt">Nível hierárquico de julgamento ao qual um recurso é submetido no fluxo recursal da LAI (Primeira, Segunda, CGU, Pedido de Revisão, CMRI).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#origemSolicitacao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:label xml:lang="pt">origemSolicitacao</rdfs:label>
-    <rdfs:domain rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b18"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaCGU">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
-    <rdfs:label xml:lang="pt">CGU</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
-    <dc:title xml:lang="pt">Ontologia FalaBR-LAI</dc:title>
-    <dc:creator xml:lang="pt">Debora Arendartchuk</dc:creator>
-    <rdfs:comment xml:lang="pt">Ontologia de domínio para a integração de dados de pedidos de acesso à informação pública (transparência passiva), com base na Lei nº 12.527/2011 e no portal FalaBR. Esquema (TBox) gerado na Etapa 5 (Formalização) da metodologia OntoForInfoScience, a partir dos Quadros 11, 12 e 13 (Conceitualização). Os indivíduos representam os vocabulários controlados; a população com registros do FalaBR (ABox) é posterior.</rdfs:comment>
-    <owl:versionInfo>0.1 — esquema inicial (Etapa 5), 2026</owl:versionInfo>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Cidadao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Cidadão</rdfs:label>
-    <rdfs:comment xml:lang="pt">Pessoa física ou jurídica que apresenta pedido de acesso à informação, no exercício do direito constitucional ao acesso a informações de interesse público.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#encaminhaPara">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">encaminhaPara</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico"/>
-    <rdfs:comment xml:lang="pt">Reencaminhamento do pedido a outro órgão competente.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoSemCompetencia">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:label xml:lang="pt">Órgão não tem competência para responder sobre o assunto</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Informacao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Informação</rdfs:label>
-    <rdfs:comment xml:lang="pt">Dados, processados ou não, que podem ser utilizados para produção e transmissão de conhecimento, contidos em qualquer meio, suporte ou formato; conceito-raiz do domínio LAI.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#integra">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">integra</rdfs:label>
-    <rdfs:domain rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b1"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Processo"/>
-    <rdfs:comment xml:lang="pt">As peças integram o processo de tramitação LAI (relação parte-de).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b7">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdf:rest rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b8"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Ouvidoria">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Ouvidoria</rdfs:label>
-    <rdfs:comment xml:lang="pt">Unidade institucional responsável pela mediação entre o cidadão e o órgão público; canal complementar previsto na estrutura LAI.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoMilitarSeguranca">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:label xml:lang="pt">órgão militar e de segurança pública</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Decisao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Decisão</rdfs:label>
-    <rdfs:comment xml:lang="pt">Manifestação conclusiva do órgão sobre o pedido, classificada conforme valores tipificados pela CGU (Acesso Concedido, Parcialmente Concedido, Negado, Informação Inexistente, entre outros).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#interpoe">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">interpõe</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Cidadao"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdfs:comment xml:lang="pt">O cidadão interpõe recurso contra uma decisão.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#UniversidadeFederal">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:label xml:lang="pt">universidade federal</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b12">
-    <owl:unionOf rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b13"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#subAssunto">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#AssuntoPedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b19">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdf:rest rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b20"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Indeferido">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
-    <rdfs:label xml:lang="pt">Indeferido</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#EmpresaPublica">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:label xml:lang="pt">empresa pública</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PedidoDeRevisao">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
-    <rdfs:label xml:lang="pt">Pedido de Revisão</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#foiProrrogado">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#valorDecisao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AcessoParcialmenteConcedido">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:label xml:lang="pt">Acesso Parcialmente Concedido</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b4">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#idRecurso">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#pedidoApresentadoPor">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">pedidoApresentadoPor</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Cidadao"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Transparencia">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Transparência</rdfs:label>
-    <rdfs:comment xml:lang="pt">Princípio matriz da administração pública democrática que orienta a publicidade e o acesso amplo às informações de interesse público; conceito fundante da LAI.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b16">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdf:rest rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b17"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b8">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b13">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdf:rest rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b14"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#valorTipoResposta">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#CanalDeAcesso">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">CanalDeAcesso</rdfs:label>
-    <rdfs:comment xml:lang="pt">Meio formal para apresentação do pedido de informação, podendo ser presencial, eletrônico ou misto. Compreende o SIC, o FalaBR e outros canais reconhecidos.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b14">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#InformacaoInexistente">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:label xml:lang="pt">Informação Inexistente</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#SIC">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CanalDeAcesso"/>
-    <rdfs:label xml:lang="pt">Serviço de Informação ao Cidadão (SIC)</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#nomeOrgao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#CMRI">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
-    <rdfs:label xml:lang="pt">CMRI</rdfs:label>
-    <rdfs:comment xml:lang="pt">Comissão Mista de Reavaliação de Informações — instância recursal final colegiada (LAI, art. 35).</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AutarquiaOuAgencia">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:label xml:lang="pt">autarquia ou agência reguladora</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#registra">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">registra</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Documento"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Informacao"/>
-    <rdfs:comment xml:lang="pt">O documento registra informação pública.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#contem">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">contém</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Documento"/>
-    <rdfs:comment xml:lang="pt">A resposta contém ou referencia documentos.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Norma">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Norma</rdfs:label>
-    <rdfs:comment xml:lang="pt">Instrumento normativo (lei, decreto, resolução, portaria) que disciplina o acesso à informação pública e a tramitação dos pedidos LAI.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#anoNorma">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#refereSeA">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">refereSeA</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:comment xml:lang="pt">O recurso refere-se ao pedido original contestado.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Agencia">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Agência</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico"/>
-    <rdfs:comment xml:lang="pt">Entidade da administração indireta com função reguladora setorial. Inclui Agências Reguladoras e Executivas.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AcessoNegado">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:label xml:lang="pt">Acesso Negado</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#extrapolouPrazo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-    <rdfs:comment xml:lang="pt">Atributo derivado: indica extrapolação do prazo legal do art. 11 da LAI.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#duracaoEmDias">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:label xml:lang="pt">duraçãoEmDias</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-    <rdfs:comment xml:lang="pt">Atributo derivado: DataResposta − DataRegistro (dias).</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temPrazo">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
@@ -555,117 +261,450 @@
     <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Prazo"/>
     <rdfs:comment xml:lang="pt">Associa o pedido ao prazo legal de atendimento.</rdfs:comment>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b3">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdf:rest rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b4"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#esfera">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temTipoResposta">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
-    <rdfs:label xml:lang="pt">temTipoResposta</rdfs:label>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
-    <rdfs:comment xml:lang="pt">Indica o resultado do julgamento do recurso.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b6">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdf:rest rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b7"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#dataRegistro">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:label xml:lang="pt">dataRegistro</rdfs:label>
-    <rdfs:domain rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b9"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#rotuloCategoria">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#numeroNorma">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#textoResposta">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
-    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
-    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#NaoSeTrataDeSolicitacao">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
-    <rdfs:label xml:lang="pt">Não se trata de solicitação de informação</rdfs:label>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Documento">
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Informacao">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Documento</rdfs:label>
-    <rdfs:comment xml:lang="pt">Suporte físico ou digital que registra informação; objeto potencial do pedido de acesso e produto da resposta institucional.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b11">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
-    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Anexo">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:label xml:lang="pt">Anexo</rdfs:label>
-    <rdfs:comment xml:lang="pt">Documento ou arquivo associado a um Pedido, Recurso ou Resposta como complemento informacional.</rdfs:comment>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b9">
-    <owl:unionOf rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b10"/>
-  </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#SegundaInstancia">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
-    <rdfs:label xml:lang="pt">Segunda Instância</rdfs:label>
+    <rdfs:label xml:lang="pt">Informação</rdfs:label>
+    <rdfs:comment xml:lang="pt">Dados, processados ou não, que podem ser utilizados para produção e transmissão de conhecimento, contidos em qualquer meio, suporte ou formato; conceito-raiz do domínio LAI.</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#numeroProtocolo">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PerdaDeObjeto">
-    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
-    <rdfs:label xml:lang="pt">Perda de objeto</rdfs:label>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dc:title xml:lang="pt">Ontologia FalaBR-LAI</dc:title>
+    <dc:creator xml:lang="pt">Debora Arendartchuk</dc:creator>
+    <rdfs:comment xml:lang="pt">Ontologia de domínio para a integração de dados de pedidos de acesso à informação pública (transparência passiva), com base na Lei nº 12.527/2011 e no portal FalaBR. Esquema (TBox) gerado na Etapa 5 (Formalização) da metodologia OntoForInfoScience, a partir dos Quadros 11, 12 e 13 (Conceitualização). Os indivíduos representam os vocabulários controlados; a população com registros do FalaBR (ABox) é posterior.</rdfs:comment>
+    <owl:versionInfo>0.2 — esquema revisto (Etapa 5, revisão de 2026-08): reestruturação de ÓrgãoOuEntidadeSujeitaÀLAI por natureza jurídica; Cidadão redefinido como Solicitante (papel, sem atributos identificadores); separação de temRecursoPrecedenteImediato (funcional, não transitiva) e temRecursoAntecessor (transitiva); transparência ativa e passiva formalizadas como subclasses</owl:versionInfo>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#especificacaoDecisao">
-    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoDeControle">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:label xml:lang="pt">órgão de controle</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#contem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">contém</rdfs:label>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Documento"/>
+    <rdfs:comment xml:lang="pt">A resposta contém ou referencia documentos.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Ouvidoria">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Ouvidoria</rdfs:label>
+    <rdfs:comment xml:lang="pt">Unidade institucional responsável pela mediação entre o cidadão e o órgão público; canal complementar previsto na estrutura LAI.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#registra">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">registra</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Documento"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Informacao"/>
+    <rdfs:comment xml:lang="pt">O documento registra informação pública.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Contrato">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Contrato</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Documento"/>
+    <rdfs:comment xml:lang="pt">Instrumento que formaliza obrigações recíprocas entre o ente público e terceiros.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#foiProrrogado">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#subAssunto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#AssuntoPedido"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb2">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdf:rest rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb3"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#resumoSolicitacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#duracaoEmDias">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt">duraçãoEmDias</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:comment xml:lang="pt">Atributo derivado: DataResposta − DataRegistro (dias).</rdfs:comment>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#FundacaoPublica">
     <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
     <rdfs:label xml:lang="pt">fundação pública</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b10">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdf:rest rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b11"/>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#InformacaoInexistente">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:label xml:lang="pt">Informação Inexistente</rdfs:label>
   </rdf:Description>
-  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PrimeiraInstancia">
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb7">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdf:rest rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb8"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Solicitante">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Solicitante</rdfs:label>
+    <rdfs:comment xml:lang="pt">Papel exercido por qualquer pessoa, natural ou jurídica, que apresenta pedido de acesso à informação, no exercício do direito previsto no art. 10 da Lei nº 12.527/2011. A classe representa exclusivamente a função processual de requerente, sem atributos de identificação: em coerência com a delimitação de escopo (seção 3.3) e com o art. 31 da LAI, a identidade do solicitante não integra o domínio modelado. Adotou-se o termo 'Solicitante' em lugar de 'Cidadão' por precisão jurídica, uma vez que a titularidade do direito de acesso não se restringe a pessoas naturais nem pressupõe cidadania política.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#interpoe">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">interpõe</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Solicitante"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:comment xml:lang="pt">O solicitante interpõe recurso contra uma decisão.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb4">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temAssunto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">temAssunto</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#AssuntoPedido"/>
+    <rdfs:comment xml:lang="pt">Categoriza tematicamente o pedido conforme taxonomia da CGU.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#valorTipoResposta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb19">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdf:rest rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb20"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Recurso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Recurso</rdfs:label>
+    <rdfs:comment xml:lang="pt">Manifestação formal pela qual o solicitante contesta a decisão sobre o pedido de informação, dirigida à instância superior do órgão ou ao sistema recursal previsto na LAI.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#apresenta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">apresenta</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Solicitante"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <owl:inverseOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#pedidoApresentadoPor"/>
+    <rdfs:comment xml:lang="pt">O solicitante apresenta um pedido de acesso à informação.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#fundamentaSeEm">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">fundamentaSeEm</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
+    <rdfs:comment xml:lang="pt">A decisão fundamenta-se em dispositivo normativo.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AutarquiaOuAgencia">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:label xml:lang="pt">autarquia ou agência reguladora</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Decreto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Decreto</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
+    <rdfs:comment xml:lang="pt">Ato normativo do Poder Executivo destinado a regulamentar dispositivos legais.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#detalhamentoSolicitacao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoSemCompetencia">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:label xml:lang="pt">Órgão não tem competência para responder sobre o assunto</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#EmpresaPublica">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:label xml:lang="pt">empresa pública</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AcessoNegado">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:label xml:lang="pt">Acesso Negado</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#SegundaInstancia">
     <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
-    <rdfs:label xml:lang="pt">Primeira Instância</rdfs:label>
+    <rdfs:label xml:lang="pt">Segunda Instância</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#respostaRecurso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PedidoDeRevisao">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
+    <rdfs:label xml:lang="pt">Pedido de Revisão</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PerdaDeObjetoParcial">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
+    <rdfs:label xml:lang="pt">Perda de objeto parcial</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Resposta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Resposta</rdfs:label>
+    <rdfs:comment xml:lang="pt">Manifestação formal do órgão sobre o pedido de acesso à informação, contendo a decisão tomada e seus fundamentos.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#EmpresaEstatal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">EmpresaEstatal</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:comment xml:lang="pt">Pessoa jurídica de direito privado integrante da administração indireta — empresa pública ou sociedade de economia mista —, sujeita à LAI nos termos do parágrafo único do art. 1º. Exemplos no recorte desta pesquisa: Petrobras e EBSERH.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#MinisterioFinalistico">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:label xml:lang="pt">ministério finalístico</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#dataResposta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="pt">dataResposta</rdfs:label>
+    <rdfs:domain rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb12"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temRecursoAntecessor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    <rdfs:label xml:lang="pt">temRecursoAntecessor</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:comment xml:lang="pt">Liga um recurso a qualquer recurso que o anteceda na mesma cadeia recursal, em qualquer distância. Declarada transitiva: se A antecede B e B antecede C, então A antecede C. Não é asserida diretamente na ABox — seus valores são DEDUZIDOS pelo reasoner a partir de temRecursoPrecedenteImediato, da qual é superpropriedade.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb12">
+    <owl:unionOf rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb13"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">TipoDeRespostaRecursal</rdfs:label>
+    <rdfs:comment xml:lang="pt">Categoria do resultado do julgamento de um recurso, distinta da Decisão sobre o pedido original (Deferido, Indeferido, Parcialmente deferido, Não conhecimento, Perda de objeto, Perda de objeto parcial).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Lei">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Lei</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
+    <rdfs:comment xml:lang="pt">Ato normativo emanado do Poder Legislativo. Exemplo paradigmático: a Lei nº 12.527/2011.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PerdaDeObjeto">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
+    <rdfs:label xml:lang="pt">Perda de objeto</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#CanalDeAcesso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">CanalDeAcesso</rdfs:label>
+    <rdfs:comment xml:lang="pt">Meio formal para apresentação do pedido de informação, podendo ser presencial, eletrônico ou misto. Compreende o SIC, o FalaBR e outros canais reconhecidos.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Decreto7724">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decreto"/>
+    <rdfs:label xml:lang="pt">Decreto nº 7.724/2012</rdfs:label>
+    <numeroNorma>7.724</numeroNorma>
+    <anoNorma rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</anoNorma>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb17">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#EntidadeFundacional">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">EntidadeFundacional</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:comment xml:lang="pt">Fundação instituída ou mantida pelo poder público, integrante da administração indireta.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoAssessoramentoPresidencia">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:label xml:lang="pt">órgão de assessoramento da Presidência</rdfs:label>
   </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#esferaNorma">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
     <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
     <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
   </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b15">
-    <owl:unionOf rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b16"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b2">
-    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
-    <rdf:rest rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b3"/>
-  </rdf:Description>
-  <rdf:Description rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b1">
-    <owl:unionOf rdf:nodeID="nfc855f2256d94bdf8769fa1dfde15f70b2"/>
-  </rdf:Description>
   <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Secretaria">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
     <rdfs:label xml:lang="pt">Secretaria</rdfs:label>
-    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoPublico"/>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoAdministracaoDireta"/>
     <rdfs:comment xml:lang="pt">Unidade administrativa de coordenação setorial vinculada à administração direta.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb3">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdf:rest rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb13">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdf:rest rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb14"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#idRecurso">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">InstânciaRecursal</rdfs:label>
+    <rdfs:comment xml:lang="pt">Nível hierárquico de julgamento ao qual um recurso é submetido no fluxo recursal da LAI (Primeira, Segunda, CGU, Pedido de Revisão, CMRI).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#anoNorma">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Norma"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb5">
+    <owl:unionOf rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb6"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Anexo">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Anexo</rdfs:label>
+    <rdfs:comment xml:lang="pt">Documento ou arquivo associado a um Pedido, Recurso ou Resposta como complemento informacional.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb6">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdf:rest rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb7"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb18">
+    <owl:unionOf rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb19"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Indeferido">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
+    <rdfs:label xml:lang="pt">Indeferido</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb14">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AssuntoPedido">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">AssuntoPedido</rdfs:label>
+    <rdfs:comment xml:lang="pt">Categoria temática atribuída ao pedido conforme a taxonomia de assuntos adotada pela CGU; admite subdivisão em subassunto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb16">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Pedido"/>
+    <rdf:rest rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb17"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#TransparenciaAtiva">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">TransparênciaAtiva</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Transparencia"/>
+    <rdfs:comment xml:lang="pt">Modalidade de transparência em que o órgão divulga informações de interesse coletivo ou geral por iniciativa própria, independentemente de solicitação (art. 8º da Lei nº 12.527/2011). Está fora do escopo empírico desta pesquisa, mantida no modelo para completude conceitual do domínio.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#duracaoLegal">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Prazo"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#valorInstancia">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Documento">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Documento</rdfs:label>
+    <rdfs:comment xml:lang="pt">Suporte físico ou digital que registra informação; objeto potencial do pedido de acesso e produto da resposta institucional.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temRecursoPrecedenteImediato">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:label xml:lang="pt">temRecursoPrecedenteImediato</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#temRecursoAntecessor"/>
+    <rdfs:comment xml:lang="pt">Liga um recurso ao recurso imediatamente anterior na cadeia recursal, correspondente ao campo IdRecursoPrecedente da base do FalaBR. NÃO é transitiva — a relação 'imediatamente anterior' não se propaga —, e é funcional, pois um recurso possui no máximo um precedente imediato. A propagação da cadeia é obtida por sua superpropriedade transitiva temRecursoAntecessor, o que permite ao reasoner inferir a ascendência completa sem que ela seja asserida.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#UniversidadeFederal">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:label xml:lang="pt">universidade federal</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#temCategoriaInstitucional">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="pt">temCategoriaInstitucional</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI"/>
+    <rdfs:range rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:comment xml:lang="pt">Classifica o órgão na tipologia institucional da pesquisa.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#CMRI">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
+    <rdfs:label xml:lang="pt">CMRI</rdfs:label>
+    <rdfs:comment xml:lang="pt">Comissão Mista de Reavaliação de Informações — instância recursal final colegiada (LAI, art. 35).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PrimeiraInstancia">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#InstanciaRecursal"/>
+    <rdfs:label xml:lang="pt">Primeira Instância</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoMilitarSeguranca">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:label xml:lang="pt">órgão militar e de segurança pública</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#TransparenciaPassiva">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">TransparênciaPassiva</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Transparencia"/>
+    <rdfs:comment xml:lang="pt">Modalidade de transparência em que o acesso à informação decorre de pedido formulado por interessado (arts. 10 a 14 da Lei nº 12.527/2011). Constitui o recorte de domínio desta ontologia.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#FalaBR">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#PortalEletronico"/>
+    <rdfs:label xml:lang="pt">FalaBR</rdfs:label>
+    <rdfs:comment xml:lang="pt">Plataforma eletrônica oficial centralizada para protocolo, tramitação e resposta de pedidos LAI no Executivo Federal, mantida pela CGU.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#HospitalFederal">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CategoriaInstitucional"/>
+    <rdfs:label xml:lang="pt">hospital federal</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Decisao">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Decisão</rdfs:label>
+    <rdfs:comment xml:lang="pt">Manifestação conclusiva do órgão sobre o pedido, classificada conforme valores tipificados pela CGU (Acesso Concedido, Parcialmente Concedido, Negado, Informação Inexistente, entre outros).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#textoResposta">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Resposta"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb1">
+    <owl:unionOf rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb2"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb11">
+    <rdf:first rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Recurso"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#assunto">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#AssuntoPedido"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#SIC">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#CanalDeAcesso"/>
+    <rdfs:label xml:lang="pt">Serviço de Informação ao Cidadão (SIC)</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#OrgaoOuEntidadeSujeitaALAI">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">ÓrgãoOuEntidadeSujeitaÀLAI</rdfs:label>
+    <rdfs:comment xml:lang="pt">Órgão ou entidade destinatária de pedidos de acesso à informação, alcançada pelo regime da Lei nº 12.527/2011 (arts. 1º e 2º). Abrange tanto os órgãos da administração direta e as entidades de direito público da administração indireta quanto as entidades de direito privado integrantes da administração indireta — empresas públicas e sociedades de economia mista —, cuja sujeição à LAI decorre do parágrafo único do art. 1º. A denominação foi adotada em substituição a 'ÓrgãoPúblico' porque a definição anterior, restrita a pessoas jurídicas de direito público, excluía entidades presentes na própria amostra desta pesquisa (Petrobras e EBSERH).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#NaoConhecimento">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
+    <rdfs:label xml:lang="pt">Não conhecimento</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#PerguntaDuplicada">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:label xml:lang="pt">Pergunta Duplicada/Repetida</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#ParcialmenteDeferido">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#TipoDeRespostaRecursal"/>
+    <rdfs:label xml:lang="pt">Parcialmente deferido</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#AcessoParcialmenteConcedido">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:label xml:lang="pt">Acesso Parcialmente Concedido</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#Pedido">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="pt">Pedido</rdfs:label>
+    <rdfs:comment xml:lang="pt">Solicitação formal de informação pública apresentada por qualquer interessado a órgão ou entidade pública mediante o sistema FalaBR.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb9">
+    <owl:unionOf rdf:nodeID="n7c156598e49c469c9798db9cd95af21eb10"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.semanticweb.org/ufpr/falabr-lai#NaoSeTrataDeSolicitacao">
+    <rdf:type rdf:resource="http://www.semanticweb.org/ufpr/falabr-lai#Decisao"/>
+    <rdfs:label xml:lang="pt">Não se trata de solicitação de informação</rdfs:label>
   </rdf:Description>
 </rdf:RDF>

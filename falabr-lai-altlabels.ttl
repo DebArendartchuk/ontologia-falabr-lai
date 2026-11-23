@@ -1,34 +1,43 @@
 # ============================================================
-# skos:altLabel — mapeamento de vocabulários divergentes (QC9)
-# Ontologia FalaBR-LAI
+# Mapeamento terminológico (QC9) — Ontologia FalaBR-LAI
+# Revisão 2026-08: separação entre sinônimos, modalidades e
+# equivalências entre sistemas; correção do uso de skos:altLabel.
 # ------------------------------------------------------------
 # Para importar no Protégé: abra falabr-lai.owl e use
 # "File > Import" (ou mescle este arquivo), mantendo o mesmo IRI base.
 #
-# Fontes:
-#  (A) Sinônimos autorais registrados no Quadro 11 (coluna skos:altLabel).
-#  (B) Variantes terminológicas observadas nos dados do FalaBR (Camada 2):
-#      as três variantes do conceito "Acesso à informação" (CQ6).
-#  (C) Exemplos de vocabulários de OUTROS sistemas, citados na própria QC9
-#      (Quadro 10) — sustentam o argumento de interoperabilidade.
-#  >>> Itens (B) e (C) são PROPOSTA de modelagem: validar com o orientador.
+# CRITÉRIO DE USO DAS PROPRIEDADES SKOS
+#   skos:altLabel   — rótulo alternativo do MESMO conceito (sinônimo,
+#                     variante de número, sigla). Não cria conceito novo.
+#   skos:closeMatch — conceitos de escopo PRÓXIMO, mas não idêntico;
+#                     equivalência assumida para fins de agregação,
+#                     sem afirmar identidade semântica.
+#   skos:broadMatch — o conceito de origem tem escopo MAIS AMPLO que
+#                     o de destino.
+#   skos:broader /  — relação hierárquica entre conceitos distintos
+#   skos:narrower     do mesmo esquema.
+#
+# STATUS DE VALIDAÇÃO
+#   [V] validado — decorre do Quadro 11 (conceitualização) ou de
+#       vocabulário documentado da CGU.
+#   [P] proposta — carece de validação com o orientador e/ou de
+#       confronto com a documentação do sistema de origem.
 # ============================================================
 
 @prefix :     <http://www.semanticweb.org/ufpr/falabr-lai#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-# ---------- (A) Sinônimos de classes — Quadro 11 ----------
+# ------------------------------------------------------------
+# (A) [V] SINÔNIMOS DE CLASSES — Quadro 11
+# Variantes de número e denominações equivalentes do mesmo conceito.
+# ------------------------------------------------------------
 :Informacao            skos:altLabel "informações"@pt .
 :Pedido                skos:altLabel "pedidos"@pt , "solicitação"@pt .
 :Recurso               skos:altLabel "recursos"@pt .
 :Resposta              skos:altLabel "respostas"@pt .
-:Transparencia         skos:altLabel "transparência ativa"@pt , "transparência passiva"@pt .
 :Norma                 skos:altLabel "instrumento normativo"@pt .
 :Decisao               skos:altLabel "decisão administrativa"@pt .
-:OrgaoPublico          skos:altLabel "órgão"@pt , "entidade pública"@pt .
-:Agencia               skos:altLabel "agência reguladora"@pt .
-:Ouvidoria             skos:altLabel "ouvidoria-geral"@pt .
 :Documento             skos:altLabel "documentos"@pt .
 :Processo              skos:altLabel "processo administrativo"@pt .
 :CanalDeAcesso         skos:altLabel "canal de atendimento"@pt .
@@ -37,22 +46,71 @@
 :TipoDeRespostaRecursal skos:altLabel "tipo de resposta ao recurso"@pt .
 :CategoriaInstitucional skos:altLabel "tipologia institucional"@pt , "categoria de órgão"@pt .
 :AssuntoPedido         skos:altLabel "assunto"@pt , "tema"@pt .
+:Solicitante           skos:altLabel "requerente"@pt , "interessado"@pt .
+:OrgaoOuEntidadeSujeitaALAI skos:altLabel "órgão"@pt , "entidade pública"@pt , "órgão ou entidade"@pt .
+:Agencia               skos:altLabel "agência reguladora"@pt .
+:Ouvidoria             skos:altLabel "ouvidoria-geral"@pt .
 
-# ---------- (A) Sinônimos de propriedades — Quadro 11 ----------
+# ------------------------------------------------------------
+# (A') [V] SINÔNIMOS DE PROPRIEDADES — Quadro 11
+# ------------------------------------------------------------
 :temCategoriaInstitucional skos:altLabel "pertenceACategoria"@pt .
 :encaminhaPara             skos:altLabel "reencaminhar"@pt .
 
-# ---------- (B) Unificação de variantes observadas no FalaBR (CQ6) ----------
-# Proposta: "Acesso à informação" como termo preferido; as demais variantes
-# do mesmo conceito temático entram como altLabel para agregação unificada.
+# ------------------------------------------------------------
+# (B) [V] MODALIDADES DE TRANSPARÊNCIA — relação hierárquica
+# CORREÇÃO (2026-08): "transparência ativa" e "transparência passiva"
+# NÃO são rótulos alternativos de "Transparência". São modalidades
+# distintas do princípio, com regimes jurídicos próprios (art. 8º vs.
+# arts. 10 a 14 da LAI). Tratá-las como skos:altLabel afirmaria que as
+# três expressões designam exatamente o mesmo conceito, o que é falso.
+# Formalizadas como subclasses na TBox e como relação hierárquica aqui.
+# ------------------------------------------------------------
+:Transparencia        skos:narrower :TransparenciaAtiva , :TransparenciaPassiva .
+:TransparenciaAtiva   skos:broader  :Transparencia ;
+                      skos:prefLabel "transparência ativa"@pt .
+:TransparenciaPassiva skos:broader  :Transparencia ;
+                      skos:prefLabel "transparência passiva"@pt .
+
+# ------------------------------------------------------------
+# (C) [P] VARIANTES TEMÁTICAS OBSERVADAS NO FALABR (CQ6)
+# CORREÇÃO (2026-08): as três variantes NÃO são sinônimas.
+# "Transparência" é conceito mais amplo, que abrange transparência
+# ativa, dados abertos e prestação de contas; "Acesso à informação" é
+# mais específico. Tratá-las como skos:altLabel do mesmo conceito
+# criaria FALSA EQUIVALÊNCIA SEMÂNTICA — o mapeamento resolveria a
+# heterogeneidade ao custo de suprimir uma distinção conceitual real.
+# Adota-se skos:closeMatch/broadMatch: assume-se proximidade suficiente
+# para agregação de indicadores, sem afirmar identidade.
+# >>> PROPOSTA: validar com o orientador antes da versão final.
+# ------------------------------------------------------------
 :assuntoAcessoAInformacao a :AssuntoPedido ;
     rdfs:label "Acesso à informação"@pt ;
-    skos:altLabel "Transparência e acesso à informação"@pt ,
-                  "Transparência"@pt .
+    skos:prefLabel "Acesso à informação"@pt .
 
-# ---------- (C) Vocabulários divergentes de OUTROS sistemas (QC9) ----------
-# Exemplos citados na QC9 (Quadro 10): termos que sistemas heterogêneos usam
-# para o mesmo desfecho, mapeados ao vocabulário controlado da ontologia.
+:assuntoTransparenciaEAcesso a :AssuntoPedido ;
+    rdfs:label "Transparência e acesso à informação"@pt ;
+    skos:closeMatch :assuntoAcessoAInformacao .
+
+# broadMatch: "Transparência" tem escopo mais amplo que "Acesso à
+# informação". A agregação dos três rótulos deve ser reportada como
+# aproximação, e não como soma de conceitos idênticos.
+:assuntoTransparencia a :AssuntoPedido ;
+    rdfs:label "Transparência"@pt ;
+    skos:broadMatch :assuntoAcessoAInformacao .
+
+# ------------------------------------------------------------
+# (D) [P] VOCABULÁRIOS DE OUTROS SISTEMAS (QC9)
+# Termos que sistemas heterogêneos de transparência empregam para o
+# mesmo desfecho, mapeados ao vocabulário controlado da ontologia.
+# >>> PROPOSTA: os exemplos abaixo foram formulados a partir do
+# Quadro 10 e NÃO foram confrontados com a documentação oficial de
+# sistemas estaduais ou municipais em produção. Enquanto esse
+# confronto não for realizado, este bloco sustenta a viabilidade do
+# MECANISMO de reconciliação terminológica, e não a comprovação de
+# interoperabilidade efetiva entre sistemas reais (cf. seção 4.4 e as
+# limitações registradas na seção 5).
+# ------------------------------------------------------------
 :AcessoConcedido skos:altLabel "acesso integral"@pt , "informação fornecida"@pt , "deferido (acesso)"@pt .
 :AcessoNegado    skos:altLabel "acesso indeferido"@pt , "informação negada"@pt .
 :AcessoParcialmenteConcedido skos:altLabel "acesso parcial"@pt , "parcialmente atendido"@pt .

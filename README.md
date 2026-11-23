@@ -12,7 +12,11 @@ Artefato desenvolvido como parte de Trabalho de Conclusão de Curso em Gestão d
 
 A ontologia formaliza o ciclo **pedido → resposta → recurso** da transparência passiva, com vocabulários controlados para decisões, instâncias recursais, tipos de resposta e categorias institucionais. Seu objetivo é padronizar semanticamente e integrar dados hoje heterogêneos entre órgãos públicos, em aderência aos Padrões de Interoperabilidade de Governo Eletrônico (ePING — OWL/RDF/SKOS).
 
-**Números do esquema:** 26 classes · 22 propriedades de objeto (20 + 2 inversas) · 30 propriedades de dados · vocabulários controlados como indivíduos. Consistência verificada com o *reasoner* HermiT (sem classes insatisfazíveis).
+**Versão atual:** 0.2 (esquema revisto em 2026, versão descrita no TCC).
+
+**Números do esquema:** 32 classes · 23 propriedades de objeto (21 principais + 2 inversas) · 29 propriedades de dados · vocabulários controlados como indivíduos · 13 relações de subclasse. Consistência verificada com o *reasoner* HermiT (sem classes insatisfazíveis).
+
+**Principais mudanças em relação à versão 0.1:** `Cidadao` passou a `Solicitante` (papel de qualquer pessoa, natural ou jurídica); `OrgaoPublico` passou a `OrgaoOuEntidadeSujeitaALAI`, com quatro subclasses por natureza jurídica (`OrgaoAdministracaoDireta`, `EntidadeAutarquica`, `EntidadeFundacional` e `EmpresaEstatal`); a antiga `temRecursoPrecedente` foi desdobrada em `temRecursoPrecedenteImediato` (asserida) e `temRecursoAntecessor` (transitiva, deduzida pelo *reasoner*).
 
 ## Arquivos
 
@@ -21,7 +25,7 @@ A ontologia formaliza o ciclo **pedido → resposta → recurso** da transparên
 | `falabr-lai.owl` | Ontologia (esquema/TBox) em RDF/XML — abra este no Protégé. |
 | `falabr-lai.ttl` | Mesma ontologia em sintaxe Turtle. |
 | `falabr-lai-altlabels.ttl` | Anotações `skos:altLabel` (mapeamento de vocabulários divergentes — QC9). |
-| `consultas_competencia.sparql` | As 9 consultas SPARQL das questões de competência (QC1–QC9). |
+| `consultas_competencia.sparql` | Consultas SPARQL das questões de competência: CQ1–CQ9 (agregação sobre dados asseridos) e CQ10, CQ10b e CQ11 (dependem de inferência). No TCC, as questões de competência são chamadas de QC. |
 | `falabr-lai-amostra-protege.ttl` | Esquema + altLabels + uma **amostra** de instâncias (Camada 2), leve, para testar as consultas SPARQL no Protégé. |
 
 ## Como usar
@@ -30,12 +34,13 @@ A ontologia formaliza o ciclo **pedido → resposta → recurso** da transparên
 2. **File > Open** → `falabr-lai.owl`.
 3. Verificação de consistência: menu **Reasoner > HermiT > Start reasoner**.
 4. Consultas: **File > Open** → `falabr-lai-amostra-protege.ttl`; aba **Window > Tabs > SPARQL Query**; cole uma consulta de `consultas_competencia.sparql` e execute.
+5. As consultas CQ10, CQ10b e CQ11 dependem de inferência: `temRecursoAntecessor` não é asserida em nenhuma tripla, e seus valores são deduzidos pelo *reasoner*. Execute-as com o HermiT ativo; com o *reasoner* desligado, retornam zero linhas.
 
 > As datas usam `xsd:dateTime` (o HermiT não processa `xsd:date`).
 
 ## Como citar
 
-> ARENDARTCHUK, Debora. **Ontologia FalaBR-LAI**: ontologia para integração de dados de pedidos de acesso à informação pública. Curitiba: Universidade Federal do Paraná, 2026. Disponível em: <URL deste repositório>. Acesso em: [data].
+> ARENDARTCHUK, Debora. **Ontologia FalaBR-LAI**: ontologia para integração de dados de pedidos de acesso à informação pública. Curitiba: Universidade Federal do Paraná, 2026. Disponível em: https://github.com/DebArendartchuk/ontologia-falabr-lai. Acesso em: [data].
 
 ## Licença
 

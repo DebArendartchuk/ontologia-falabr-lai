@@ -10,10 +10,10 @@
     dc:title "Ontologia FalaBR-LAI"@pt ;
     dc:creator "Debora Arendartchuk"@pt ;
     rdfs:comment "Ontologia de domínio para a integração de dados de pedidos de acesso à informação pública (transparência passiva), com base na Lei nº 12.527/2011 e no portal FalaBR. Esquema (TBox) gerado na Etapa 5 (Formalização) da metodologia OntoForInfoScience, a partir dos Quadros 11, 12 e 13 (Conceitualização). Os indivíduos representam os vocabulários controlados; a população com registros do FalaBR (ABox) é posterior."@pt ;
-    owl:versionInfo "0.1 — esquema inicial (Etapa 5), 2026" .
+    owl:versionInfo "0.2 — esquema revisto (Etapa 5, revisão de 2026-08): reestruturação de ÓrgãoOuEntidadeSujeitaÀLAI por natureza jurídica; Cidadão redefinido como Solicitante (papel, sem atributos identificadores); separação de temRecursoPrecedenteImediato (funcional, não transitiva) e temRecursoAntecessor (transitiva); transparência ativa e passiva formalizadas como subclasses" .
 
 #################################################################
-#    Classes (26)
+#    Classes (32)
 #################################################################
 
 :Informacao a owl:Class ; rdfs:label "Informação"@pt ;
@@ -31,11 +31,19 @@
 :Resposta a owl:Class ; rdfs:label "Resposta"@pt ;
     rdfs:comment "Manifestação formal do órgão sobre o pedido de acesso à informação, contendo a decisão tomada e seus fundamentos."@pt .
 
-:Cidadao a owl:Class ; rdfs:label "Cidadão"@pt ;
-    rdfs:comment "Pessoa física ou jurídica que apresenta pedido de acesso à informação, no exercício do direito constitucional ao acesso a informações de interesse público."@pt .
+:Solicitante a owl:Class ; rdfs:label "Solicitante"@pt ;
+    rdfs:comment "Papel exercido por qualquer pessoa, natural ou jurídica, que apresenta pedido de acesso à informação, no exercício do direito previsto no art. 10 da Lei nº 12.527/2011. A classe representa exclusivamente a função processual de requerente, sem atributos de identificação: em coerência com a delimitação de escopo (seção 3.3) e com o art. 31 da LAI, a identidade do solicitante não integra o domínio modelado. Adotou-se o termo 'Solicitante' em lugar de 'Cidadão' por precisão jurídica, uma vez que a titularidade do direito de acesso não se restringe a pessoas naturais nem pressupõe cidadania política."@pt .
 
 :Transparencia a owl:Class ; rdfs:label "Transparência"@pt ;
-    rdfs:comment "Princípio matriz da administração pública democrática que orienta a publicidade e o acesso amplo às informações de interesse público; conceito fundante da LAI."@pt .
+    rdfs:comment "Princípio matriz da administração pública democrática que orienta a publicidade e o acesso amplo às informações de interesse público; conceito fundante da LAI. Compreende duas modalidades distintas — transparência ativa e transparência passiva —, formalizadas como subclasses e não como rótulos alternativos, por não designarem o mesmo conceito."@pt .
+
+:TransparenciaAtiva a owl:Class ; rdfs:label "TransparênciaAtiva"@pt ;
+    rdfs:subClassOf :Transparencia ;
+    rdfs:comment "Modalidade de transparência em que o órgão divulga informações de interesse coletivo ou geral por iniciativa própria, independentemente de solicitação (art. 8º da Lei nº 12.527/2011). Está fora do escopo empírico desta pesquisa, mantida no modelo para completude conceitual do domínio."@pt .
+
+:TransparenciaPassiva a owl:Class ; rdfs:label "TransparênciaPassiva"@pt ;
+    rdfs:subClassOf :Transparencia ;
+    rdfs:comment "Modalidade de transparência em que o acesso à informação decorre de pedido formulado por interessado (arts. 10 a 14 da Lei nº 12.527/2011). Constitui o recorte de domínio desta ontologia."@pt .
 
 :Prazo a owl:Class ; rdfs:label "Prazo"@pt ;
     rdfs:comment "Período temporal estabelecido em norma para a prática de atos no fluxo LAI; prazo legal de até 20 dias, prorrogável por mais 10."@pt .
@@ -52,13 +60,33 @@
 :Decisao a owl:Class ; rdfs:label "Decisão"@pt ;
     rdfs:comment "Manifestação conclusiva do órgão sobre o pedido, classificada conforme valores tipificados pela CGU (Acesso Concedido, Parcialmente Concedido, Negado, Informação Inexistente, entre outros)."@pt .
 
-:OrgaoPublico a owl:Class ; rdfs:label "ÓrgãoPúblico"@pt ;
-    rdfs:comment "Pessoa jurídica de direito público integrante da administração federal direta ou indireta, destinatária dos pedidos LAI."@pt .
+:OrgaoOuEntidadeSujeitaALAI a owl:Class ; rdfs:label "ÓrgãoOuEntidadeSujeitaÀLAI"@pt ;
+    rdfs:comment "Órgão ou entidade destinatária de pedidos de acesso à informação, alcançada pelo regime da Lei nº 12.527/2011 (arts. 1º e 2º). Abrange tanto os órgãos da administração direta e as entidades de direito público da administração indireta quanto as entidades de direito privado integrantes da administração indireta — empresas públicas e sociedades de economia mista —, cuja sujeição à LAI decorre do parágrafo único do art. 1º. A denominação foi adotada em substituição a 'ÓrgãoPúblico' porque a definição anterior, restrita a pessoas jurídicas de direito público, excluía entidades presentes na própria amostra desta pesquisa (Petrobras e EBSERH)."@pt .
 
-:Agencia a owl:Class ; rdfs:label "Agência"@pt ; rdfs:subClassOf :OrgaoPublico ;
-    rdfs:comment "Entidade da administração indireta com função reguladora setorial. Inclui Agências Reguladoras e Executivas."@pt .
+# Subclasses por NATUREZA JURÍDICA (dimensão única e mutuamente excludente).
+# A tipologia de nove categorias empregada na análise da Camada 1 é mantida
+# separadamente, como vocabulário controlado da classe CategoriaInstitucional,
+# por combinar dimensões heterogêneas (natureza jurídica, função e posição).
+:OrgaoAdministracaoDireta a owl:Class ; rdfs:label "ÓrgãoDaAdministraçãoDireta"@pt ;
+    rdfs:subClassOf :OrgaoOuEntidadeSujeitaALAI ;
+    rdfs:comment "Órgão integrante da estrutura da administração direta federal, desprovido de personalidade jurídica própria (ministérios, secretarias, órgãos de assessoramento e de controle da Presidência)."@pt .
 
-:Secretaria a owl:Class ; rdfs:label "Secretaria"@pt ; rdfs:subClassOf :OrgaoPublico ;
+:EntidadeAutarquica a owl:Class ; rdfs:label "EntidadeAutárquica"@pt ;
+    rdfs:subClassOf :OrgaoOuEntidadeSujeitaALAI ;
+    rdfs:comment "Pessoa jurídica de direito público da administração indireta, criada por lei para o exercício descentralizado de atividade típica da administração. Compreende autarquias comuns, agências reguladoras e agências executivas."@pt .
+
+:EntidadeFundacional a owl:Class ; rdfs:label "EntidadeFundacional"@pt ;
+    rdfs:subClassOf :OrgaoOuEntidadeSujeitaALAI ;
+    rdfs:comment "Fundação instituída ou mantida pelo poder público, integrante da administração indireta."@pt .
+
+:EmpresaEstatal a owl:Class ; rdfs:label "EmpresaEstatal"@pt ;
+    rdfs:subClassOf :OrgaoOuEntidadeSujeitaALAI ;
+    rdfs:comment "Pessoa jurídica de direito privado integrante da administração indireta — empresa pública ou sociedade de economia mista —, sujeita à LAI nos termos do parágrafo único do art. 1º. Exemplos no recorte desta pesquisa: Petrobras e EBSERH."@pt .
+
+:Agencia a owl:Class ; rdfs:label "Agência"@pt ; rdfs:subClassOf :EntidadeAutarquica ;
+    rdfs:comment "Entidade autárquica em regime especial com função reguladora ou executiva setorial. Inclui Agências Reguladoras e Executivas."@pt .
+
+:Secretaria a owl:Class ; rdfs:label "Secretaria"@pt ; rdfs:subClassOf :OrgaoAdministracaoDireta ;
     rdfs:comment "Unidade administrativa de coordenação setorial vinculada à administração direta."@pt .
 
 :Ouvidoria a owl:Class ; rdfs:label "Ouvidoria"@pt ;
@@ -92,24 +120,24 @@
     rdfs:comment "Categoria do resultado do julgamento de um recurso, distinta da Decisão sobre o pedido original (Deferido, Indeferido, Parcialmente deferido, Não conhecimento, Perda de objeto, Perda de objeto parcial)."@pt .
 
 :CategoriaInstitucional a owl:Class ; rdfs:label "CategoriaInstitucional"@pt ;
-    rdfs:comment "Tipologia que classifica o ÓrgãoPúblico segundo sua natureza administrativa (nove categorias da Camada 2)."@pt .
+    rdfs:comment "Tipologia empírica, de uso analítico, que classifica os órgãos e entidades segundo as nove categorias empregadas na análise da Camada 2. Registra-se que essa tipologia combina dimensões heterogêneas — natureza jurídica (autarquia, empresa pública, fundação), finalidade (universidade, hospital), função (órgão de controle) e posição institucional (assessoramento da Presidência) —, razão pela qual é mantida como vocabulário controlado de uso descritivo, e não como taxonomia de classes. A classificação por natureza jurídica, dimensão única e excludente, é dada pelas subclasses de ÓrgãoOuEntidadeSujeitaÀLAI."@pt .
 
 #################################################################
-#    Object Properties (20 + 2 inversas)
+#    Object Properties (23: 21 principais + 2 inversas)
 #################################################################
 
 :apresenta a owl:ObjectProperty ; rdfs:label "apresenta"@pt ;
-    rdfs:domain :Cidadao ; rdfs:range :Pedido ; owl:inverseOf :pedidoApresentadoPor ;
-    rdfs:comment "O cidadão apresenta um pedido de acesso à informação."@pt .
+    rdfs:domain :Solicitante ; rdfs:range :Pedido ; owl:inverseOf :pedidoApresentadoPor ;
+    rdfs:comment "O solicitante apresenta um pedido de acesso à informação."@pt .
 :pedidoApresentadoPor a owl:ObjectProperty ; rdfs:label "pedidoApresentadoPor"@pt ;
-    rdfs:domain :Pedido ; rdfs:range :Cidadao .
+    rdfs:domain :Pedido ; rdfs:range :Solicitante .
 
 :interpoe a owl:ObjectProperty ; rdfs:label "interpõe"@pt ;
-    rdfs:domain :Cidadao ; rdfs:range :Recurso ;
-    rdfs:comment "O cidadão interpõe recurso contra uma decisão."@pt .
+    rdfs:domain :Solicitante ; rdfs:range :Recurso ;
+    rdfs:comment "O solicitante interpõe recurso contra uma decisão."@pt .
 
 :temResponsavel a owl:ObjectProperty ; rdfs:label "temResponsável"@pt ;
-    rdfs:domain :Pedido ; rdfs:range :OrgaoPublico ;
+    rdfs:domain :Pedido ; rdfs:range :OrgaoOuEntidadeSujeitaALAI ;
     rdfs:comment "Indica o órgão destinatário e responsável pela resposta."@pt .
 
 :temAssunto a owl:ObjectProperty ; rdfs:label "temAssunto"@pt ;
@@ -135,7 +163,7 @@
     rdfs:comment "Indica o canal pelo qual o pedido foi apresentado."@pt .
 
 :encaminhaPara a owl:ObjectProperty ; rdfs:label "encaminhaPara"@pt ;
-    rdfs:domain :Pedido ; rdfs:range :OrgaoPublico ;
+    rdfs:domain :Pedido ; rdfs:range :OrgaoOuEntidadeSujeitaALAI ;
     rdfs:comment "Reencaminhamento do pedido a outro órgão competente."@pt .
 
 :integra a owl:ObjectProperty ; rdfs:label "integra"@pt ;
@@ -154,20 +182,26 @@
     rdfs:domain :Recurso ; rdfs:range :TipoDeRespostaRecursal ;
     rdfs:comment "Indica o resultado do julgamento do recurso."@pt .
 
-:temRecursoPrecedente a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "temRecursoPrecedente"@pt ;
+:temRecursoAntecessor a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "temRecursoAntecessor"@pt ;
     rdfs:domain :Recurso ; rdfs:range :Recurso ;
-    rdfs:comment "Liga um recurso à instância recursal imediatamente anterior."@pt .
+    rdfs:comment "Liga um recurso a qualquer recurso que o anteceda na mesma cadeia recursal, em qualquer distância. Declarada transitiva: se A antecede B e B antecede C, então A antecede C. Não é asserida diretamente na ABox — seus valores são DEDUZIDOS pelo reasoner a partir de temRecursoPrecedenteImediato, da qual é superpropriedade."@pt .
+
+:temRecursoPrecedenteImediato a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "temRecursoPrecedenteImediato"@pt ;
+    rdfs:domain :Recurso ; rdfs:range :Recurso ;
+    rdfs:subPropertyOf :temRecursoAntecessor ;
+    rdfs:comment "Liga um recurso ao recurso imediatamente anterior na cadeia recursal, correspondente ao campo IdRecursoPrecedente da base do FalaBR. NÃO é transitiva — a relação 'imediatamente anterior' não se propaga —, e é funcional, pois um recurso possui no máximo um precedente imediato. A propagação da cadeia é obtida por sua superpropriedade transitiva temRecursoAntecessor, o que permite ao reasoner inferir a ascendência completa sem que ela seja asserida."@pt .
 
 :fundamentaSeEm a owl:ObjectProperty ; rdfs:label "fundamentaSeEm"@pt ;
     rdfs:domain :Decisao ; rdfs:range :Norma ;
     rdfs:comment "A decisão fundamenta-se em dispositivo normativo."@pt .
 
 :temCategoriaInstitucional a owl:ObjectProperty ; rdfs:label "temCategoriaInstitucional"@pt ;
-    rdfs:domain :OrgaoPublico ; rdfs:range :CategoriaInstitucional ;
+    rdfs:domain :OrgaoOuEntidadeSujeitaALAI ; rdfs:range :CategoriaInstitucional ;
     rdfs:comment "Classifica o órgão na tipologia institucional da pesquisa."@pt .
 
 :possuiUnidade a owl:ObjectProperty ; rdfs:label "possuiUnidade"@pt ;
-    rdfs:domain :OrgaoPublico ; rdfs:range :Ouvidoria ;
+    rdfs:domain :OrgaoOuEntidadeSujeitaALAI ; rdfs:range :Ouvidoria ;
     rdfs:comment "O órgão possui unidade de ouvidoria/SIC para mediação."@pt .
 
 :contem a owl:ObjectProperty ; rdfs:label "contém"@pt ;
@@ -214,10 +248,8 @@
 :especificacaoDecisao a owl:DatatypeProperty ; rdfs:domain :Resposta ; rdfs:range xsd:string .
 
 :valorDecisao a owl:DatatypeProperty ; rdfs:domain :Decisao ; rdfs:range xsd:string .
-:nomeOrgao a owl:DatatypeProperty ; rdfs:domain :OrgaoPublico ; rdfs:range xsd:string .
-:esfera a owl:DatatypeProperty ; rdfs:domain :OrgaoPublico ; rdfs:range xsd:string .
-:idSolicitante a owl:DatatypeProperty ; rdfs:domain :Cidadao ; rdfs:range xsd:string ;
-    rdfs:comment "Identificador pseudonimizado do solicitante; sem dados pessoais (art. 31 da LAI)."@pt .
+:nomeOrgao a owl:DatatypeProperty ; rdfs:domain :OrgaoOuEntidadeSujeitaALAI ; rdfs:range xsd:string .
+:esfera a owl:DatatypeProperty ; rdfs:domain :OrgaoOuEntidadeSujeitaALAI ; rdfs:range xsd:string .
 :assunto a owl:DatatypeProperty ; rdfs:domain :AssuntoPedido ; rdfs:range xsd:string .
 :subAssunto a owl:DatatypeProperty ; rdfs:domain :AssuntoPedido ; rdfs:range xsd:string .
 :valorInstancia a owl:DatatypeProperty ; rdfs:domain :InstanciaRecursal ; rdfs:range xsd:string .
