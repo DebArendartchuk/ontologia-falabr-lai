@@ -1,12 +1,17 @@
-# Consultas SPARQL das questões de competência (Quadro 10) — ontologia FalaBR-LAI
+# Consultas SPARQL das questões de competência (Quadro 11 do TCC) — ontologia FalaBR-LAI
 # Executadas sobre TBox (falabr-lai.ttl) + ABox da Camada 2 (falabr-lai-abox-camada2.ttl)
 #
-# ATENÇÃO — CQ1 a CQ9 são consultas de AGREGAÇÃO sobre triplas ASSERIDAS:
+# ATENÇÃO — CQ1 a CQ8 são consultas de AGREGAÇÃO sobre triplas ASSERIDAS:
 # demonstram capacidade descritiva e de consulta semântica, e produzem os
 # mesmos resultados com ou sem reasoner ativo.
-# A CQ10 é a única que DEPENDE de inferência: seus resultados só existem
-# com o reasoner (HermiT) ligado. Execute-a com "Reasoner > Start reasoner"
+# A CQ9 (e as complementares CQ9b e CQ9c) DEPENDEM de inferência: seus resultados só existem
+# com o reasoner (HermiT) ligado. Execute-as com "Reasoner > Start reasoner"
 # no Protégé e confira que a contagem cai a zero com o reasoner desligado.
+
+# Revisão pós-defesa (dez/2026): a antiga CQ8 ("núcleo mínimo interoperável")
+# deixou de ser questão de competência, por tratar da estrutura da própria
+# ontologia. Ela foi mantida no fim deste arquivo como consulta auxiliar.
+# Renumeração: antiga CQ9 -> CQ8; antiga CQ10 -> CQ9; CQ10b -> CQ9b; CQ11 -> CQ9c.
 
 ### CQ1 — Órgãos demandados e volume de pedidos
 PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
@@ -61,22 +66,14 @@ SELECT ?decisao ?tipoResposta (COUNT(?r) AS ?n) WHERE {
  ?r a :Recurso ; :refereSeA ?p ; :temTipoResposta ?t . ?p :temDecisao ?d . ?d rdfs:label ?decisao . ?t rdfs:label ?tipoResposta . }
 GROUP BY ?decisao ?tipoResposta ORDER BY DESC(?n)
 
-### CQ8 — Núcleo mínimo interoperável (object properties: domínio → imagem)
-PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-SELECT ?prop ?dominio ?imagem WHERE {
- VALUES ?prop { :temResponsavel :temDecisao :temAssunto :temInstancia :temTipoResposta :temCategoriaInstitucional :refereSeA :geraResposta }
- OPTIONAL { ?prop rdfs:domain ?dominio } OPTIONAL { ?prop rdfs:range ?imagem } } ORDER BY ?prop
-
-### CQ9 — Mapeamento de vocabulários divergentes (skos:altLabel)
+### CQ8 — Mapeamento de vocabulários divergentes (skos:altLabel)
 PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?conceito ?altLabel WHERE { ?x skos:altLabel ?altLabel ; rdfs:label ?conceito . } ORDER BY ?conceito
 
 
-### CQ10 — Cadeia recursal completa (INFERÊNCIA, requer reasoner ativo)
+### CQ9 — Cadeia recursal completa (INFERÊNCIA, requer reasoner ativo)
 # temRecursoAntecessor NÃO é asserida em nenhuma tripla da ABox. Seus valores
 # são DEDUZIDOS pelo reasoner a partir de temRecursoPrecedenteImediato
 # (subpropriedade) combinada à declaração owl:TransitiveProperty.
@@ -88,7 +85,7 @@ SELECT ?instanciaFinal (COUNT(?ancestral) AS ?totalAntecessores) WHERE {
  ?i rdfs:label ?instanciaFinal . }
 GROUP BY ?instanciaFinal ORDER BY DESC(?totalAntecessores)
 
-### CQ10b — Trajetória completa de um recurso da CMRI (INFERÊNCIA)
+### CQ9b — Trajetória completa de um recurso da CMRI (INFERÊNCIA)
 # Recupera todos os antecessores de um recurso julgado pela CMRI, incluindo
 # os que estão a mais de um passo de distância e que não foram asseridos.
 PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
@@ -99,10 +96,19 @@ SELECT ?recurso ?instancia ?ancestral ?instanciaAncestral WHERE {
  ?ancestral :temInstancia ?ai . ?ai rdfs:label ?instanciaAncestral . }
 ORDER BY ?recurso LIMIT 40
 
-### CQ11 — Coorte recursal: pedidos cujo recurso alcançou a CMRI (INFERÊNCIA)
+### CQ9c — Coorte recursal: pedidos cujo recurso alcançou a CMRI (INFERÊNCIA)
 # Reconstrói a coorte real por encadeamento, em vez de comparar totais
 # agregados de instâncias distintas.
 PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
 SELECT (COUNT(DISTINCT ?pedido) AS ?pedidosQueChegaramACMRI) WHERE {
  ?rCMRI a :Recurso ; :temInstancia :CMRI ; :temRecursoAntecessor ?r1 .
  ?r1 :temInstancia :PrimeiraInstancia ; :refereSeA ?pedido . }
+
+### Consulta auxiliar (não é questão de competência) — Relações centrais propostas
+# para mapeamento (object properties: domínio → imagem). Ver seção 4.4.3 do TCC.
+PREFIX : <http://www.semanticweb.org/ufpr/falabr-lai#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?prop ?dominio ?imagem WHERE {
+ VALUES ?prop { :temResponsavel :temDecisao :temAssunto :temInstancia :temTipoResposta :temCategoriaInstitucional :refereSeA :geraResposta }
+ OPTIONAL { ?prop rdfs:domain ?dominio } OPTIONAL { ?prop rdfs:range ?imagem } } ORDER BY ?prop

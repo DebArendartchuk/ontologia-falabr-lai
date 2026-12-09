@@ -18,14 +18,16 @@ A ontologia formaliza o ciclo **pedido → resposta → recurso** da transparên
 
 **Principais mudanças em relação à versão 0.1:** `Cidadao` passou a `Solicitante` (papel de qualquer pessoa, natural ou jurídica); `OrgaoPublico` passou a `OrgaoOuEntidadeSujeitaALAI`, com quatro subclasses por natureza jurídica (`OrgaoAdministracaoDireta`, `EntidadeAutarquica`, `EntidadeFundacional` e `EmpresaEstatal`); a antiga `temRecursoPrecedente` foi desdobrada em `temRecursoPrecedenteImediato` (asserida) e `temRecursoAntecessor` (transitiva, deduzida pelo *reasoner*).
 
+**Revisão pós-defesa (dez/2026):** a antiga CQ8 (“núcleo mínimo interoperável”) deixou de ser questão de competência, por tratar da estrutura da própria ontologia, e foi mantida em `consultas_competencia.sparql` como consulta auxiliar. As questões seguintes foram renumeradas (CQ9 → CQ8; CQ10 → CQ9). O esquema OWL não mudou.
+
 ## Arquivos
 
 | Arquivo | Descrição |
 |---|---|
 | `falabr-lai.owl` | Ontologia (esquema/TBox) em RDF/XML — abra este no Protégé. |
 | `falabr-lai.ttl` | Mesma ontologia em sintaxe Turtle. |
-| `falabr-lai-altlabels.ttl` | Anotações `skos:altLabel` (mapeamento de vocabulários divergentes — QC9). |
-| `consultas_competencia.sparql` | Consultas SPARQL das questões de competência: CQ1–CQ9 (agregação sobre dados asseridos) e CQ10, CQ10b e CQ11 (dependem de inferência). No TCC, as questões de competência são chamadas de QC. |
+| `falabr-lai-altlabels.ttl` | Anotações `skos:altLabel` (mapeamento de vocabulários divergentes — QC8). |
+| `consultas_competencia.sparql` | Consultas SPARQL das questões de competência: CQ1–CQ8 (agregação sobre dados asseridos) e CQ9, com as complementares CQ9b e CQ9c (dependem de inferência), além de uma consulta auxiliar com as relações centrais propostas para mapeamento. No TCC, as questões de competência são chamadas de QC. |
 | `falabr-lai-amostra-protege.ttl` | Esquema + altLabels + uma **amostra** de instâncias (Camada 2), leve, para testar as consultas SPARQL no Protégé. |
 
 ## Como usar
@@ -34,7 +36,7 @@ A ontologia formaliza o ciclo **pedido → resposta → recurso** da transparên
 2. **File > Open** → `falabr-lai.owl`.
 3. Verificação de consistência: menu **Reasoner > HermiT > Start reasoner**.
 4. Consultas: **File > Open** → `falabr-lai-amostra-protege.ttl`; aba **Window > Tabs > SPARQL Query**; cole uma consulta de `consultas_competencia.sparql` e execute.
-5. As consultas CQ10, CQ10b e CQ11 dependem de inferência: `temRecursoAntecessor` não é asserida em nenhuma tripla, e seus valores são deduzidos pelo *reasoner*. Execute-as com o HermiT ativo; com o *reasoner* desligado, retornam zero linhas.
+5. As consultas CQ9, CQ9b e CQ9c dependem de inferência: `temRecursoAntecessor` não é asserida em nenhuma tripla, e seus valores são deduzidos pelo *reasoner*. Execute-as com o HermiT ativo; com o *reasoner* desligado, retornam zero linhas.
 
 > As datas usam `xsd:dateTime` (o HermiT não processa `xsd:date`).
 

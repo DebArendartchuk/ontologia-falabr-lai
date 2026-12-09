@@ -1,5 +1,5 @@
 # ============================================================
-# Mapeamento terminológico (QC9) — Ontologia FalaBR-LAI
+# Mapeamento terminológico (QC8) — Ontologia FalaBR-LAI
 # Revisão 2026-08: separação entre sinônimos, modalidades e
 # equivalências entre sistemas; correção do uso de skos:altLabel.
 # ------------------------------------------------------------
@@ -100,7 +100,7 @@
     skos:broadMatch :assuntoAcessoAInformacao .
 
 # ------------------------------------------------------------
-# (D) [P] VOCABULÁRIOS DE OUTROS SISTEMAS (QC9)
+# (D) [P] VOCABULÁRIOS DE OUTROS SISTEMAS (QC8)
 # Termos que sistemas heterogêneos de transparência empregam para o
 # mesmo desfecho, mapeados ao vocabulário controlado da ontologia.
 # >>> PROPOSTA: os exemplos abaixo foram formulados a partir do
